@@ -406,6 +406,11 @@ input {
   font-size: 0.95rem;
 }
 
+.cdu-code svg {
+  width: 18px;
+  height: 18px;
+}
+
 .cdu-card--active .cdu-code {
   background-color: var(--electric);
   border-color: var(--electric);

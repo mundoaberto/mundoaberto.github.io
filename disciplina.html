@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mundo Aberto - Enciclopédia do Estudante para o Ensino Médio." />
+  <title>Explorar | Mundo Aberto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="topo">
+  <!-- Cabeçalho padrão -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Página inicial do Mundo Aberto">
+        <div class="logo-slot" title="Logo Mundo Aberto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8"></path>
+            <path d="M3.6 15h16.8"></path>
+            <path d="M12 3a14 14 0 0 1 0 18"></path>
+            <path d="M12 3a14 14 0 0 0 0 18"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">MUNDO ABERTO - Enciclopédia do Estudante</span>
+          <span class="brand-subtitle" id="headerSubtitle">Ensino Médio • Enciclopédia Aberta</span>
+        </div>
+      </a>
+      <span class="badge-beta">Fase Teste</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Trilha de navegação (Breadcrumb) -->
+    <nav class="breadcrumb" id="breadcrumbNav" aria-label="Trilha de navegação">
+      <a href="index.html">Início</a>
+    </nav>
+
+    <!-- Cabeçalho da Seção -->
+    <section class="article-hero" id="pageHero">
+      <span class="article-kicker" id="heroKicker">Carregando...</span>
+      <h1 class="article-title" id="heroTitle">Carregando...</h1>
+      <p class="article-meta" id="heroDesc"></p>
+    </section>
+
+    <!-- Grade de Frentes ou Tópicos -->
+    <section class="section" aria-labelledby="sectionTitle">
+      <div class="section-header">
+        <h2 class="section-title" id="sectionTitle">
+          <span class="accent-dot" aria-hidden="true"></span>
+          <span id="sectionTitleText">Conteúdos</span>
+        </h2>
+        <span class="section-caption" id="sectionCaption"></span>
+      </div>
+
+      <div class="cdu-grid" id="contentGrid"></div>
+    </section>
+  </main>
+
+  <!-- Rodapé limpo -->
+  <footer class="site-footer">
+    <div class="container">
+      Conteúdo baseado em materiais de acesso aberto
+    </div>
+  </footer>
+
+  <!-- Barra de navegação inferior minimalista -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Início</span>
+    </a>
+    <a href="index.html#searchInput" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <span>Pesquisar</span>
+    </a>
+    <a href="disciplina.html?d=fisica&f=astronomia-e-astrofisica" class="bottom-nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="1.5"></circle>
+        <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(45 12 12)"></ellipse>
+        <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-45 12 12)"></ellipse>
+      </svg>
+      <span>Astronomia</span>
+    </a>
+  </nav>
+
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const disciplineId = params.get('d');
+      const frenteId = params.get('f');
+
+      const breadcrumbNav = document.getElementById('breadcrumbNav');
+      const headerSubtitle = document.getElementById('headerSubtitle');
+      const heroKicker = document.getElementById('heroKicker');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroDesc = document.getElementById('heroDesc');
+      const sectionTitleText = document.getElementById('sectionTitleText');
+      const sectionCaption = document.getElementById('sectionCaption');
+      const contentGrid = document.getElementById('contentGrid');
+
+      try {
+        const res = await fetch('data/curriculum.json');
+        const data = await res.json();
+        const discipline = data.disciplines.find((d) => d.id === disciplineId);
+
+        if (!discipline) {
+          heroKicker.textContent = 'Ops!';
+          heroTitle.textContent = 'Disciplina não encontrada';
+          heroDesc.textContent = 'Volte para a página inicial para escolher uma das 9 disciplinas.';
+          sectionTitleText.textContent = 'Navegação';
+          contentGrid.innerHTML = '<a href="index.html" class="featured-card"><h3 class="featured-title">Voltar ao Início</h3></a>';
+          return;
+        }
+
+        // Nível 3: Frente específica (ex: Física > Astronomia e Astrofísica)
+        if (frenteId) {
+          const frente = (discipline.frentes || []).find((f) => f.id === frenteId);
+          if (!frente) {
+            window.location.href = 'disciplina.html?d=' + encodeURIComponent(discipline.id);
+            return;
+          }
+
+          document.title = frente.title + ' — ' + discipline.title + ' | Mundo Aberto';
+          headerSubtitle.textContent = discipline.title + ' • ' + frente.title;
+
+          breadcrumbNav.innerHTML =
+            '<a href="index.html">Início</a>' +
+            '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+            '<a href="disciplina.html?d=' + encodeURIComponent(discipline.id) + '">' + discipline.title + '</a>' +
+            '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+            '<span aria-current="page">' + frente.title + '</span>';
+
+          heroKicker.textContent = discipline.title;
+          heroTitle.textContent = frente.title;
+          heroDesc.textContent = frente.description;
+          sectionTitleText.textContent = 'Tópicos';
+          sectionCaption.textContent = (frente.topics && frente.topics.length) ? frente.topics.length + ' disponível(is)' : 'Em preparação';
+
+          if (!frente.topics || frente.topics.length === 0) {
+            contentGrid.innerHTML =
+              '<article class="cdu-card cdu-card--soon">' +
+                '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em breve</span></div>' +
+                '<h3 class="cdu-title">Conteúdo em preparação</h3>' +
+                '<p class="cdu-sub">Os tópicos de ' + frente.title + ' estão sendo organizados e serão publicados em breve.</p>' +
+              '</article>';
+            return;
+          }
+
+          contentGrid.innerHTML = frente.topics.map((topic) => {
+            if (topic.status === 'active' && topic.url) {
+              return (
+                '<a href="' + topic.url + '" class="cdu-card cdu-card--active" style="text-decoration:none;">' +
+                  '<div class="cdu-head"><span class="cdu-status cdu-status--active">Disponível</span></div>' +
+                  '<h3 class="cdu-title">' + topic.title + '</h3>' +
+                  '<p class="cdu-sub">' + topic.description + '</p>' +
+                  '<span class="featured-cta" style="margin-top:8px;">Estudar agora &rarr;</span>' +
+                '</a>'
+              );
+            }
+            return (
+              '<article class="cdu-card cdu-card--soon">' +
+                '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em breve</span></div>' +
+                '<h3 class="cdu-title">' + topic.title + '</h3>' +
+                '<p class="cdu-sub">' + (topic.description || '') + '</p>' +
+              '</article>'
+            );
+          }).join('');
+          return;
+        }
+
+        // Nível 2: Disciplina (lista as frentes)
+        document.title = discipline.title + ' | Mundo Aberto';
+        headerSubtitle.textContent = 'Disciplina • ' + discipline.title;
+
+        breadcrumbNav.innerHTML =
+          '<a href="index.html">Início</a>' +
+          '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+          '<span aria-current="page">' + discipline.title + '</span>';
+
+        heroKicker.textContent = 'Disciplina';
+        heroTitle.textContent = discipline.title;
+        heroDesc.textContent = discipline.description;
+        sectionTitleText.textContent = 'Frentes e Eixos';
+
+        const frentes = discipline.frentes || [];
+        sectionCaption.textContent = frentes.length ? frentes.length + ' frentes' : 'Em preparação';
+
+        if (frentes.length === 0) {
+          contentGrid.innerHTML =
+            '<article class="cdu-card cdu-card--soon">' +
+              '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em breve</span></div>' +
+              '<h3 class="cdu-title">Frentes em preparação</h3>' +
+              '<p class="cdu-sub">A estrutura de ' + discipline.title + ' será publicada nas próximas etapas do projeto.</p>' +
+            '</article>';
+          return;
+        }
+
+        contentGrid.innerHTML = frentes.map((frente, idx) => {
+          const isActive = frente.status === 'active';
+          const href = 'disciplina.html?d=' + encodeURIComponent(discipline.id) + '&f=' + encodeURIComponent(frente.id);
+          const statusBadge = isActive
+            ? '<span class="cdu-status cdu-status--active">Ativa</span>'
+            : '<span class="cdu-status cdu-status--soon">Em breve</span>';
+
+          return (
+            '<a href="' + href + '" class="cdu-card ' + (isActive ? 'cdu-card--active' : 'cdu-card--soon') + '" style="text-decoration:none;">' +
+              '<div class="cdu-head">' +
+                '<span class="cdu-code" aria-hidden="true" style="width:42px;height:42px;font-size:0.9rem;">' + (idx + 1) + '</span>' +
+                statusBadge +
+              '</div>' +
+              '<h3 class="cdu-title">' + frente.title + '</h3>' +
+              '<p class="cdu-sub">' + frente.description + '</p>' +
+            '</a>'
+          );
+        }).join('');
+      } catch (err) {
+        heroKicker.textContent = 'Erro';
+        heroTitle.textContent = 'Não foi possível carregar o currículo';
+        heroDesc.textContent = 'Verifique se o arquivo data/curriculum.json está acessível.';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+{
+  "disciplines": [
+    {
+      "id": "biologia",
+      "title": "Biologia",
+      "description": "Da célula aos ecossistemas: citologia, fisiologia, genética, evolução e ecologia.",
+      "icon": "leaf",
+      "status": "soon",
+      "frentes": [
+        {
+          "id": "citologia-e-bioquimica",
+          "title": "Citologia e Bioquímica",
+          "description": "Bioquímica celular, organelas, metabolismo energético, divisão celular e síntese proteica.",
+          "status": "soon",
+          "topics": [
+            { "title": "Bioquímica Celular (Água, Sais Minerais, Carboidratos, Lipídios, Proteínas, Vitaminas e Ácidos Nucleicos)", "status": "soon" },
+            { "title": "Estrutura Celular (Membrana Plasmática, Citoplasma, Organelas e Núcleo)", "status": "soon" },
+            { "title": "Metabolismo Energético (Respiração Celular, Fermentação, Fotossíntese e Quimiossíntese)", "status": "soon" },
+            { "title": "Divisão Celular (Ciclo Celular, Mitose e Meiose)", "status": "soon" },
+            { "title": "Síntese Proteica (Replicação do DNA, Transcrição e Tradução)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "histologia-e-embriologia-animal",
+          "title": "Histologia e Embriologia Animal",
+          "description": "Embriologia básica e tecidos animais.",
+          "status": "soon",
+          "topics": [
+            { "title": "Embriologia Básica (Segmentação, Gastrulação e Anexos Embrionários)", "status": "soon" },
+            { "title": "Tecidos Animais (Epitelial, Conjuntivo, Muscular e Nervoso)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "seres-vivos-e-classificacao",
+          "title": "Seres Vivos e Classificação",
+          "description": "Taxonomia, vírus, bactérias, protistas e fungos.",
+          "status": "soon",
+          "topics": [
+            { "title": "Taxonomia e Sistemática", "status": "soon" },
+            { "title": "Vírus e Viroses", "status": "soon" },
+            { "title": "Reino Monera (Bactérias e Arqueas)", "status": "soon" },
+            { "title": "Reino Protista (Protozoários e Algas)", "status": "soon" },
+            { "title": "Reino Fungi (Fungos)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "botanica",
+          "title": "Botânica (Reino Plantae)",
+          "description": "Grandes grupos vegetais, histologia, morfologia e fisiologia vegetal.",
+          "status": "soon",
+          "topics": [
+            { "title": "Grandes Grupos Vegetais (Briófitas, Pteridófitas, Gimnospermas e Angiospermas)", "status": "soon" },
+            { "title": "Histologia e Morfologia Vegetal (Raiz, Caule, Folha, Flor, Fruto e Semente)", "status": "soon" },
+            { "title": "Fisiologia Vegetal (Transporte de Seiva, Fotoperiodismo e Fitormônios)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "zoologia",
+          "title": "Zoologia (Reino Animalia)",
+          "description": "Invertebrados, cordados e vertebrados.",
+          "status": "soon",
+          "topics": [
+            { "title": "Invertebrados (Poríferos, Cnidários, Platelmintos, Nematelmintos, Moluscos, Anelídeos, Artrópodes e Equinodermos)", "status": "soon" },
+            { "title": "Cordados e Vertebrados (Peixes, Anfíbios, Répteis, Aves e Mamíferos)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "fisiologia-humana",
+          "title": "Fisiologia Humana",
+          "description": "Sistemas do corpo humano e sua integração.",
+          "status": "soon",
+          "topics": [
+            { "title": "Sistema Digestório", "status": "soon" },
+            { "title": "Sistema Respiratório", "status": "soon" },
+            { "title": "Sistema Circulatório e Cardiovascular", "status": "soon" },
+            { "title": "Sistema Excretor (Urinário)", "status": "soon" },
+            { "title": "Sistema Nervoso e Sensorial", "status": "soon" },
+            { "title": "Sistema Endócrino", "status": "soon" },
+            { "title": "Sistema Imunológico", "status": "soon" },
+            { "title": "Sistema Reprodutor", "status": "soon" }
+          ]
+        },
+        {
+          "id": "genetica",
+          "title": "Genética",
+          "description": "Leis de Mendel, herança sanguínea, linkage, mutações e biotecnologia.",
+          "status": "soon",
+          "topics": [
+            { "title": "Conceitos Básicos (Gene, Alelo, Genótipo e Fenótipo)", "status": "soon" },
+            { "title": "1ª Lei de Mendel (Monoibridismo)", "status": "soon" },
+            { "title": "2ª Lei de Mendel (Diibridismo)", "status": "soon" },
+            { "title": "Interações Gênicas e Pleiotropia", "status": "soon" },
+            { "title": "Herança Sanguínea (Sistema ABO e Fator Rh)", "status": "soon" },
+            { "title": "Herança Ligada ao Sexo", "status": "soon" },
+            { "title": "Linkage (Ligação Gênica) e Mapeamento", "status": "soon" },
+            { "title": "Mutações Gênicas e Cromossômicas", "status": "soon" },
+            { "title": "Biotecnologia e Engenharia Genética (DNA Recombinante, PCR, Clonagem e Transgênicos)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "evolucao",
+          "title": "Evolução",
+          "description": "Origem da vida, teorias evolutivas, especiação e genética de populações.",
+          "status": "soon",
+          "topics": [
+            { "title": "Origem da Vida (Abiogênese, Biogênese e Teorias Modernas)", "status": "soon" },
+            { "title": "Teorias Evolutivas (Lamarckismo, Darwinismo e Neodarwinismo)", "status": "soon" },
+            { "title": "Evidências da Evolução e Especiação", "status": "soon" },
+            { "title": "Genética de Populações (Equilíbrio de Hardy-Weinberg)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "ecologia",
+          "title": "Ecologia",
+          "description": "Ecossistemas, ciclos biogeoquímicos, biomas e sustentabilidade.",
+          "status": "soon",
+          "topics": [
+            { "title": "Conceitos Fundamentais (População, Comunidade, Ecossistema, Habitat e Nicho)", "status": "soon" },
+            { "title": "Cadeias, Teias Alimentares e Pirâmides Ecológicas", "status": "soon" },
+            { "title": "Fluxo de Energia e Ciclos Biogeoquímicos (Água, Carbono, Nitrogênio e Oxigênio)", "status": "soon" },
+            { "title": "Relações Ecológicas (Harmônicas e Desarmônicas)", "status": "soon" },
+            { "title": "Dinâmica de Populações e Sucessão Ecológica", "status": "soon" },
+            { "title": "Biomas do Brasil e do Mundo", "status": "soon" },
+            { "title": "Impactos Ambientais e Sustentabilidade", "status": "soon" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fisica",
+      "title": "Física",
+      "description": "Das leis do movimento ao cosmos: mecânica, termologia, óptica, ondas, eletromagnetismo e astronomia.",
+      "icon": "atom",
+      "status": "active",
+      "frentes": [
+        {
+          "id": "mecanica",
+          "title": "Mecânica",
+          "description": "Cinemática, dinâmica, trabalho e energia, impulso, estática, gravitação e hidrostática.",
+          "status": "soon",
+          "topics": [
+            { "title": "Cinemática: Grandezas Escalares e Vetoriais, MU, MUV, Queda Livre, Lançamentos (Horizontal e Oblíquo) e Movimento Circular (MCU e MCUV)", "status": "soon" },
+            { "title": "Dinâmica: Leis de Newton, Força de Atrito, Plano Inclinado e Dinâmica do Movimento Circular (Força Centrípeta)", "status": "soon" },
+            { "title": "Trabalho e Energia: Trabalho, Potência, Energia Cinética, Energia Potencial (Gravitacional e Elástica) e Conservação da Energia Mecânica", "status": "soon" },
+            { "title": "Impulso e Quantidade de Movimento: Teorema do Impulso, Conservação da Quantidade de Movimento e Colisões", "status": "soon" },
+            { "title": "Estática: Equilíbrio do Ponto Material, Torque (Momento de uma Força) e Equilíbrio de Corpos Rígidos", "status": "soon" },
+            { "title": "Gravitação Universal: Leis de Kepler e Lei da Gravitação Universal", "status": "soon" },
+            { "title": "Hidrostática: Densidade, Pressão, Teorema de Stevin, Princípio de Pascal e Princípio de Arquimedes (Empuxo)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "termologia",
+          "title": "Termologia",
+          "description": "Termometria, dilatação, calorimetria, gases ideais e termodinâmica.",
+          "status": "soon",
+          "topics": [
+            { "title": "Termometria e Escalas Termométricas", "status": "soon" },
+            { "title": "Dilatação Térmica (Linear, Superficial e Volumétrica)", "status": "soon" },
+            { "title": "Calorimetria (Calor Sensível, Calor Latente e Trocas de Calor)", "status": "soon" },
+            { "title": "Propagação de Calor (Condução, Convecção e Irradiação)", "status": "soon" },
+            { "title": "Estudo dos Gases Ideais", "status": "soon" },
+            { "title": "Termodinâmica (1ª e 2ª Leis, Máquinas Térmicas e Ciclo de Carnot)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "optica-geometrica",
+          "title": "Óptica Geométrica",
+          "description": "Reflexão, refração, espelhos, lentes e óptica da visão.",
+          "status": "soon",
+          "topics": [
+            { "title": "Princípios da Óptica Geométrica e Sombra/Penumbra", "status": "soon" },
+            { "title": "Reflexão da Luz e Espelhos Planos", "status": "soon" },
+            { "title": "Espelhos Esféricos (Côncavos e Convexos)", "status": "soon" },
+            { "title": "Refração da Luz, Lei de Snell e Reflexão Total", "status": "soon" },
+            { "title": "Lentes Esféricas e Óptica da Visão", "status": "soon" }
+          ]
+        },
+        {
+          "id": "ondulatoria",
+          "title": "Ondulatória",
+          "description": "MHS, classificação de ondas, fenômenos ondulatórios e acústica.",
+          "status": "soon",
+          "topics": [
+            { "title": "Movimento Harmônico Simples (MHS)", "status": "soon" },
+            { "title": "Conceitos e Classificação de Ondas (Equação Fundamental)", "status": "soon" },
+            { "title": "Fenômenos Ondulatórios (Reflexão, Refração, Difração, Interferência, Polarização e Ressonância)", "status": "soon" },
+            { "title": "Acústica (Som, Qualidades Fisiológicas e Efeito Doppler)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "eletromagnetismo",
+          "title": "Eletromagnetismo",
+          "description": "Eletrostática, eletrodinâmica e magnetismo.",
+          "status": "soon",
+          "topics": [
+            { "title": "Eletrostática: Carga Elétrica, Eletrização, Lei de Coulomb, Campo Elétrico, Potencial Elétrico e Capacitores", "status": "soon" },
+            { "title": "Eletrodinâmica: Corrente Elétrica, Leis de Ohm, Associação de Resistores, Potência Elétrica, Circuitos Simples, Geradores, Receptores e Medidores Elétricos", "status": "soon" },
+            { "title": "Magnetismo: Ímãs, Campo Magnético, Força Magnética (sobre cargas e fios) e Indução Eletromagnética (Leis de Faraday e Lenz)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "fisica-moderna",
+          "title": "Física Moderna (Básica)",
+          "description": "Relatividade restrita, efeito fotoelétrico e física nuclear.",
+          "status": "soon",
+          "topics": [
+            { "title": "Relatividade Restrita (Noções)", "status": "soon" },
+            { "title": "Efeito Fotoelétrico e Dualidade Onda-Partícula", "status": "soon" },
+            { "title": "Física Nuclear (Radioatividade, Fissão e Fusão Nuclear)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "astronomia-e-astrofisica",
+          "title": "Astronomia e Astrofísica",
+          "description": "Astronomia de posição, Sistema Solar, astrofísica estelar, cosmologia e exploração espacial.",
+          "status": "active",
+          "topics": [
+            {
+              "id": "cap1",
+              "title": "Capítulo 1: A Ciência e o Universo — Um Passeio Inicial",
+              "description": "Escalas de distância em anos-luz, como a luz revela o passado e o Calendário Cósmico. Inclui resumo em 3 pontos e quiz!",
+              "url": "cdu5/astronomia/cap1.html",
+              "status": "active"
+            },
+            { "title": "Astronomia de Posição (Esfera Celeste, Coordenadas, Fases da Lua, Eclipses e Estações do Ano)", "status": "soon" },
+            { "title": "Sistema Solar (Formação, Planetas, Satélites Naturais, Asteroides, Cometas e Planetas Anões)", "status": "soon" },
+            { "title": "Astrofísica Estelar (Propriedades das Estrelas, Espectroscopia, Diagrama H-R e Evolução Estelar)", "status": "soon" },
+            { "title": "Galáxias e Cosmologia (Via Láctea, Tipos de Galáxias, Expansão do Universo, Big Bang e Matéria Escura)", "status": "soon" },
+            { "title": "Astronáutica e Exploração Espacial (Órbitas, Foguetes, Satélites e Telescópios)", "status": "soon" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quimica",
+      "title": "Química",
+      "description": "Matéria, transformações e energia: química geral, físico-química e química orgânica.",
+      "icon": "flask",
+      "status": "soon",
+      "frentes": [
+        {
+          "id": "quimica-geral-e-inorganica",
+          "title": "Química Geral e Inorgânica",
+          "description": "Estrutura atômica, tabela periódica, ligações, funções inorgânicas e estequiometria.",
+          "status": "soon",
+          "topics": [
+            { "title": "Matéria, Corpo, Objeto e Estados Físicos", "status": "soon" },
+            { "title": "Substâncias Puras, Misturas e Métodos de Separação", "status": "soon" },
+            { "title": "Modelos Atômicos (Dalton, Thomson, Rutherford e Bohr)", "status": "soon" },
+            { "title": "Estrutura Atômica, Números Químicos e Distribuição Eletrônica", "status": "soon" },
+            { "title": "Tabela Periódica e Propriedades Periódicas", "status": "soon" },
+            { "title": "Ligações Químicas (Iônica, Covalente e Metálica)", "status": "soon" },
+            { "title": "Geometria Molecular, Polaridade e Forças Intermoleculares", "status": "soon" },
+            { "title": "Funções Inorgânicas (Ácidos, Bases, Sais e Óxidos)", "status": "soon" },
+            { "title": "Reações Inorgânicas e Balanceamento", "status": "soon" },
+            { "title": "Leis Ponderais, Mol, Massa Molar e Estequiometria", "status": "soon" }
+          ]
+        },
+        {
+          "id": "fisico-quimica",
+          "title": "Físico-Química",
+          "description": "Gases, soluções, termoquímica, cinética, equilíbrio e eletroquímica.",
+          "status": "soon",
+          "topics": [
+            { "title": "Estudo dos Gases", "status": "soon" },
+            { "title": "Soluções (Concentração, Diluição, Mistura e Titulação)", "status": "soon" },
+            { "title": "Propriedades Coligativas", "status": "soon" },
+            { "title": "Termoquímica (Entalpia, Reações Endo/Exotérmicas e Lei de Hess)", "status": "soon" },
+            { "title": "Cinética Química (Velocidade de Reação e Fatores Influentes)", "status": "soon" },
+            { "title": "Equilíbrio Químico (Kc, Kp, Deslocamento de Equilíbrio, pH, pOH e Hidrólise Salina)", "status": "soon" },
+            { "title": "Eletroquímica (Número de Oxidação, Oxirredução, Pilhas e Eletrólise)", "status": "soon" },
+            { "title": "Radioatividade (Emissões, Meia-Vida, Fissão e Fusão)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "quimica-organica",
+          "title": "Química Orgânica",
+          "description": "Cadeias carbônicas, funções orgânicas, isomeria, reações e polímeros.",
+          "status": "soon",
+          "topics": [
+            { "title": "Introdução ao Carbono e Classificação de Cadeias Carbônicas", "status": "soon" },
+            { "title": "Funções Orgânicas: Hidrocarbonetos", "status": "soon" },
+            { "title": "Funções Oxigenadas (Álcool, Fenol, Éter, Aldeído, Cetona, Ácido Carboxílico e Éster)", "status": "soon" },
+            { "title": "Funções Nitrogenadas (Amina, Amida, Nitrila e Nitrocomposto)", "status": "soon" },
+            { "title": "Haletos Orgânicos e Funções Mistas", "status": "soon" },
+            { "title": "Isomeria (Plana e Espacial: Geométrica e Óptica)", "status": "soon" },
+            { "title": "Propriedades Físicas e Acidez/Basicidade dos Compostos Orgânicos", "status": "soon" },
+            { "title": "Reações Orgânicas (Adição, Substituição, Eliminação, Oxidação e Esterificação)", "status": "soon" },
+            { "title": "Polímeros e Bioquímica Orgânica (Carboidratos, Lipídios e Proteínas)", "status": "soon" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matematica",
+      "title": "Matemática",
+      "description": "Raciocínio lógico e modelagem: aritmética, álgebra, combinatória, trigonometria e geometria.",
+      "icon": "compass",
+      "status": "soon",
+      "frentes": [
+        {
+          "id": "aritmetica-e-conjuntos",
+          "title": "Aritmética e Conjuntos",
+          "description": "Conjuntos numéricos, operações, divisibilidade, razão, proporção e porcentagem.",
+          "status": "soon",
+          "topics": [
+            { "title": "Conjuntos Numéricos (Naturais, Inteiros, Racionais, Irracionais e Reais)", "status": "soon" },
+            { "title": "Teoria dos Conjuntos (Operações e Diagramas de Venn)", "status": "soon" },
+            { "title": "Divisibilidade, MMC e MDC", "status": "soon" },
+            { "title": "Razão, Proporção, Regra de Três (Simples e Composta)", "status": "soon" },
+            { "title": "Porcentagem e Matemática Financeira (Juros Simples e Compostos)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "algebra-e-funcoes",
+          "title": "Álgebra e Funções",
+          "description": "Equações, funções, progressões, matrizes, polinômios e números complexos.",
+          "status": "soon",
+          "topics": [
+            { "title": "Equações e Inequações do 1º e 2º Graus", "status": "soon" },
+            { "title": "Função Afim (1º Grau)", "status": "soon" },
+            { "title": "Função Quadrática (2º Grau)", "status": "soon" },
+            { "title": "Função Modular", "status": "soon" },
+            { "title": "Função Exponencial", "status": "soon" },
+            { "title": "Função Logarítmica e Logaritmos", "status": "soon" },
+            { "title": "Progressão Aritmética (PA) e Progressão Geométrica (PG)", "status": "soon" },
+            { "title": "Matrizes, Determinantes e Sistemas Lineares", "status": "soon" },
+            { "title": "Polinômios e Equações Algébricas", "status": "soon" },
+            { "title": "Números Complexos", "status": "soon" }
+          ]
+        },
+        {
+          "id": "combinatoria-probabilidade-e-estatistica",
+          "title": "Combinatória, Probabilidade e Estatística",
+          "description": "Análise combinatória, Binômio de Newton, probabilidade e estatística.",
+          "status": "soon",
+          "topics": [
+            { "title": "Análise Combinatória (Princípio Fundamental da Contagem, Fatorial, Permutação, Arranjo e Combinação)", "status": "soon" },
+            { "title": "Binômio de Newton", "status": "soon" },
+            { "title": "Probabilidade (Condicional e União/Interseção)", "status": "soon" },
+            { "title": "Estatística (Tabelas, Gráficos, Média, Moda, Mediana, Variância e Desvio Padrão)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "trigonometria",
+          "title": "Trigonometria",
+          "description": "Triângulo retângulo, ciclo trigonométrico, funções e leis dos senos e cossenos.",
+          "status": "soon",
+          "topics": [
+            { "title": "Trigonometria no Triângulo Retângulo", "status": "soon" },
+            { "title": "Ciclo Trigonométrico (Arcos, Ângulos e Redução ao 1º Quadrante)", "status": "soon" },
+            { "title": "Funções Trigonométricas (Seno, Cosseno e Tangente)", "status": "soon" },
+            { "title": "Identidades, Equações e Inequações Trigonométricas", "status": "soon" },
+            { "title": "Lei dos Senos e Lei dos Cossenos", "status": "soon" }
+          ]
+        },
+        {
+          "id": "geometria",
+          "title": "Geometria",
+          "description": "Geometria plana, espacial e analítica.",
+          "status": "soon",
+          "topics": [
+            { "title": "Geometria Plana: Ângulos, Triângulos, Teorema de Tales, Semelhança, Relações Métricas, Polígonos, Circunferência e Áreas de Figuras Planas", "status": "soon" },
+            { "title": "Geometria Espacial: Geometria de Posição, Poliedros (Relação de Euler), Prismas, Pirâmides, Cilindros, Cones e Esferas (Áreas e Volumes)", "status": "soon" },
+            { "title": "Geometria Analítica: Ponto e Reta, Circunferência e Cônicas (Elipse, Hipérbole e Parábola)", "status": "soon" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "historia",
+      "title": "História",
+      "description": "Processos históricos do Brasil e do mundo: da Antiguidade à contemporaneidade.",
+      "icon": "landmark",
+      "status": "soon",
+      "frentes": [
+        {
+          "id": "historia-geral",
+          "title": "História Geral",
+          "description": "Antiguidade, Idade Média, Idade Moderna e Idade Contemporânea.",
+          "status": "soon",
+          "topics": [
+            { "title": "Antiguidade: Civilizações Orientais (Egito, Mesopotâmia, Hebreus, Fenícios e Persas) e Antiguidade Clássica (Grécia e Roma)", "status": "soon" },
+            { "title": "Idade Média: Império Bizantino, Islã, Feudalismo, Igreja Medieval e Baixa Idade Média (Cruzadas, Renascimento Comercial e Urbano)", "status": "soon" },
+            { "title": "Idade Moderna: Absolutismo, Mercantilismo, Expansão Marítima, Renascimento Cultural, Reformas Religiosas, Iluminismo, Revoluções Inglesas e Revolução Francesa", "status": "soon" },
+            { "title": "Idade Contemporânea: Era Napoleônica, Revolução Industrial, Independências na América, Unificações (Itália e Alemanha), Imperialismo, 1ª Guerra Mundial, Revolução Russa, Crise de 1929, Regimes Totalitários, 2ª Guerra Mundial, Guerra Fria, Descolonização Afro-Asiática e Mundo Pós-Guerra Fria", "status": "soon" }
+          ]
+        },
+        {
+          "id": "historia-do-brasil",
+          "title": "História do Brasil",
+          "description": "Brasil Colônia, Brasil Império e Brasil República.",
+          "status": "soon",
+          "topics": [
+            { "title": "Brasil Colônia: Povos Indígenas, Período Pré-Colonial, Economia Açucareira, União Ibérica e Invasões Holandesas, Bandeirantismo, Mineração, Revoltas Nativistas e Separatistas (Inconfidência Mineira e Conjuração Baiana) e Período Joanino", "status": "soon" },
+            { "title": "Brasil Império: Independência, Primeiro Reinado, Período Regencial e Revoltas Regenciais, Segundo Reinado (Economia Cafeeira, Guerra do Paraguai, Abolição da Escravidão e Proclamação da República)", "status": "soon" },
+            { "title": "Brasil República: República da Espada, República Oligárquica, Era Vargas, República Populista, Regime Militar e Nova República (Redemocratização até a atualidade)", "status": "soon" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geografia",
+      "title": "Geografia",
+      "description": "Cartografia, geografia física, humana, econômica, geopolítica e regionalização.",
+      "icon": "globe",
+      "status": "soon",
+      "frentes": [
+        {
+          "id": "cartografia-e-fundamentos",
+          "title": "Cartografia e Fundamentos",
+          "description": "Orientação, coordenadas, escalas, projeções e geoprocessamento.",
+          "status": "soon",
+          "topics": [
+            { "title": "Orientação, Coordenadas Geográficas e Fusos Horários", "status": "soon" },
+            { "title": "Escalas, Projeções Cartográficas e Leitura de Mapas", "status": "soon" },
+            { "title": "Sensoriamento Remoto e Geoprocessamento (GPS e SIG)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "geografia-fisica",
+          "title": "Geografia Física",
+          "description": "Geologia, relevo, climatologia, hidrografia, biogeografia e questões ambientais.",
+          "status": "soon",
+          "topics": [
+            { "title": "Geologia, Estrutura Interna da Terra e Tectônica de Placas", "status": "soon" },
+            { "title": "Relevo (Agentes Internos e Externos), Solos e Relevo Brasileiro", "status": "soon" },
+            { "title": "Climatologia (Fatores e Elementos do Clima, Tipos Climáticos do Brasil e do Mundo)", "status": "soon" },
+            { "title": "Hidrografia (Ciclo da Água, Bacias Hidrográficas Mundiais e Brasileiras)", "status": "soon" },
+            { "title": "Biogeografia (Biomas Mundiais, Domínios Morfoclimáticos e Biomas do Brasil)", "status": "soon" },
+            { "title": "Questões Ambientais (Efeito Estufa, Aquecimento Global, Desmatamento e Conservação)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "geografia-humana-e-economica",
+          "title": "Geografia Humana e Econômica",
+          "description": "Demografia, urbanização, geografia agrária, indústria, energia e globalização.",
+          "status": "soon",
+          "topics": [
+            { "title": "Demografia (Crescimento Populacional, Teorias Demográficas, Pirâmides Etárias e Migrações)", "status": "soon" },
+            { "title": "Urbanização (Redes e Hierarquia Urbana, Metropolização e Problemas Urbanos)", "status": "soon" },
+            { "title": "Geografia Agrária (Sistemas Agrícolas, Estrutura Fundiária, Agronegócio e Questões no Campo)", "status": "soon" },
+            { "title": "Indústria e Fontes de Energia (Revoluções Industriais, Modelos Produtivos e Matriz Energética)", "status": "soon" },
+            { "title": "Transportes, Comércio Internacional e Globalização", "status": "soon" }
+          ]
+        },
+        {
+          "id": "geopolitica-e-regionalizacao",
+          "title": "Geopolítica e Regionalização",
+          "description": "Regionalização do Brasil, blocos econômicos e conflitos contemporâneos.",
+          "status": "soon",
+          "topics": [
+            { "title": "Regionalização do Brasil (IBGE e Complexos Regionais)", "status": "soon" },
+            { "title": "Blocos Econômicos e Organismos Internacionais", "status": "soon" },
+            { "title": "Geopolítica Mundial e Conflitos Contemporâneos", "status": "soon" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lingua-portuguesa-e-literatura",
+      "title": "Língua Portuguesa e Literatura",
+      "description": "Gramática, interpretação e produção textual, e literatura brasileira e portuguesa.",
+      "icon": "book",
+      "status": "soon",
+      "frentes": [
+        {
+          "id": "gramatica",
+          "title": "Gramática",
+          "description": "Fonologia, ortografia, morfologia, sintaxe, semântica e estilística.",
+          "status": "soon",
+          "topics": [
+            { "title": "Fonologia e Ortografia: Acentuação Gráfica, Uso do Hífen e Pontuação", "status": "soon" },
+            { "title": "Morfologia: Estrutura e Formação de Palavras, Classes Gramaticais (Substantivo, Adjetivo, Artigo, Numeral, Pronome, Verbo, Advérbio, Preposição, Conjunção e Interjeição)", "status": "soon" },
+            { "title": "Sintaxe: Frase, Oração e Período; Termos da Oração; Orações Coordenadas e Subordinadas; Concordância Verbal e Nominal; Regência Verbal e Nominal; Crase e Colocação Pronominal", "status": "soon" },
+            { "title": "Semântica e Estilística: Sinonímia, Antonímia, Ambiguidade, Figuras de Linguagem e Variação Linguística", "status": "soon" }
+          ]
+        },
+        {
+          "id": "interpretacao-e-producao-textual",
+          "title": "Interpretação e Produção Textual",
+          "description": "Gêneros textuais, coesão, coerência, dissertação-argumentativa e funções da linguagem.",
+          "status": "soon",
+          "topics": [
+            { "title": "Tipologia e Gêneros Textuais", "status": "soon" },
+            { "title": "Coesão, Coerência e Progressão Textual", "status": "soon" },
+            { "title": "Estrutura da Dissertação-Argumentativa", "status": "soon" },
+            { "title": "Funções da Linguagem", "status": "soon" }
+          ]
+        },
+        {
+          "id": "literatura-brasileira-e-portuguesa",
+          "title": "Literatura Brasileira e Portuguesa",
+          "description": "Escolas literárias do Trovadorismo à literatura contemporânea.",
+          "status": "soon",
+          "topics": [
+            { "title": "Trovadorismo, Humanismo e Classicismo", "status": "soon" },
+            { "title": "Quinhentismo, Barroco e Arcadismo", "status": "soon" },
+            { "title": "Romantismo (Poesia e Prosa)", "status": "soon" },
+            { "title": "Realismo, Naturalismo e Parnasianismo", "status": "soon" },
+            { "title": "Simbolismo e Pré-Modernismo", "status": "soon" },
+            { "title": "Modernismo no Brasil (1ª, 2ª e 3ª Gerações) e em Portugal", "status": "soon" },
+            { "title": "Literatura Contemporânea", "status": "soon" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofia",
+      "title": "Filosofia",
+      "description": "Do mito ao logos: filosofia antiga, medieval, moderna e contemporânea.",
+      "icon": "lightbulb",
+      "status": "soon",
+      "frentes": [
+        {
+          "id": "filosofia-antiga",
+          "title": "Filosofia Antiga",
+          "description": "Pré-socráticos, Sócrates, Platão, Aristóteles e filosofia helenística.",
+          "status": "soon",
+          "topics": [
+            { "title": "Passagem do Mito ao Logos e Pré-Socráticos", "status": "soon" },
+            { "title": "Sócrates e os Sofistas", "status": "soon" },
+            { "title": "Platão (Teoria das Ideias) e Aristóteles (Lógica, Metafísica e Ética)", "status": "soon" },
+            { "title": "Filosofia Helenística (Estoicismo, Epicurismo, Ceticismo e Cinismo)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "filosofia-medieval",
+          "title": "Filosofia Medieval",
+          "description": "Patrística, Escolástica e relação entre fé e razão.",
+          "status": "soon",
+          "topics": [
+            { "title": "Patrística (Santo Agostinho) e Escolástica (São Tomás de Aquino)", "status": "soon" },
+            { "title": "Relação entre Fé e Razão", "status": "soon" }
+          ]
+        },
+        {
+          "id": "filosofia-moderna",
+          "title": "Filosofia Moderna",
+          "description": "Racionalismo, empirismo, iluminismo, criticismo e contratualismo.",
+          "status": "soon",
+          "topics": [
+            { "title": "Racionalismo (Descartes) e Empirismo (Locke e Hume)", "status": "soon" },
+            { "title": "Iluminismo e Criticismo (Kant)", "status": "soon" },
+            { "title": "Filosofia Política e Contratualismo (Maquiavel, Hobbes, Locke e Rousseau)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "filosofia-contemporanea",
+          "title": "Filosofia Contemporânea",
+          "description": "Idealismo alemão, existencialismo, Escola de Frankfurt e filosofia da ciência.",
+          "status": "soon",
+          "topics": [
+            { "title": "Idealismo Alemão (Hegel), Marxismo, Positivismo e Niilismo (Nietzsche)", "status": "soon" },
+            { "title": "Fenomenologia e Existencialismo (Sartre)", "status": "soon" },
+            { "title": "Escola de Frankfurt e Indústria Cultural", "status": "soon" },
+            { "title": "Ética, Bioética e Filosofia da Ciência (Popper e Kuhn)", "status": "soon" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sociologia",
+      "title": "Sociologia",
+      "description": "Fundamentos clássicos, cultura, política, trabalho e sociologia brasileira.",
+      "icon": "users",
+      "status": "soon",
+      "frentes": [
+        {
+          "id": "fundamentos-e-classicos",
+          "title": "Fundamentos e Clássicos",
+          "description": "Surgimento da sociologia, Durkheim, Weber e Karl Marx.",
+          "status": "soon",
+          "topics": [
+            { "title": "Surgimento da Sociologia e Processo de Socialização", "status": "soon" },
+            { "title": "Émile Durkheim (Fato Social e Coesão)", "status": "soon" },
+            { "title": "Max Weber (Ação Social e Burocracia)", "status": "soon" },
+            { "title": "Karl Marx (Materialismo Histórico, Luta de Classes e Alienação)", "status": "soon" }
+          ]
+        },
+        {
+          "id": "cultura-politica-e-sociedade",
+          "title": "Cultura, Política e Sociedade",
+          "description": "Cultura, indústria cultural, Estado, cidadania, trabalho e sociologia brasileira.",
+          "status": "soon",
+          "topics": [
+            { "title": "Cultura, Identidade, Etnocentrismo e Relativismo Cultural", "status": "soon" },
+            { "title": "Indústria Cultural, Mídia e Cultura de Massa", "status": "soon" },
+            { "title": "Estado, Poder, Democracia, Cidadania e Movimentos Sociais", "status": "soon" },
+            { "title": "Trabalho, Desigualdade Social e Estratificação", "status": "soon" },
+            { "title": "Sociologia Brasileira (Gilberto Freyre, Sérgio Buarque de Holanda e Caio Prado Jr.)", "status": "soon" }
+          ]
+        }
+      ]
+    }
+  ]
+}

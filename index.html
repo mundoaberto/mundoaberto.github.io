@@ -1,1 +1,347 @@
-<h1>Portal de Estudos</h1>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mundo Aberto - Enciclopédia do Estudante para o Ensino Médio, organizada pela Classificação Decimal Universal (CDU) com base no OpenStax." />
+  <title>MUNDO ABERTO - Enciclopédia do Estudante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="topo">
+  <!-- Cabeçalho com espaço reservado para a logo -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Página inicial do Mundo Aberto">
+        <!-- Espaço para a logo do projeto (substitua o SVG por <img> quando desejar) -->
+        <div class="logo-slot" title="Logo Mundo Aberto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8"></path>
+            <path d="M3.6 15h16.8"></path>
+            <path d="M12 3a14 14 0 0 1 0 18"></path>
+            <path d="M12 3a14 14 0 0 0 0 18"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">MUNDO ABERTO - Enciclopédia do Estudante</h1>
+          <p class="brand-subtitle">Ensino Médio • Organização pela CDU</p>
+        </div>
+      </a>
+      <span class="badge-beta">Fase Teste</span>
+    </div>
+  </header>
+
+  <!-- Barra de busca -->
+  <section class="search-section" aria-label="Busca de conteúdos">
+    <div class="container">
+      <form class="search-box" id="searchForm" role="search" onsubmit="return false;">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="O que você quer estudar hoje?"
+          aria-label="O que você quer estudar hoje?"
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Limpar busca">Limpar</button>
+      </form>
+      <p id="searchFeedback" class="search-feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Seção de Destaques -->
+    <section class="section" id="destaques" aria-labelledby="titulo-destaques">
+      <div class="section-header">
+        <h2 class="section-title" id="titulo-destaques">
+          <span class="accent-dot" aria-hidden="true"></span>
+          Destaque do Portal
+        </h2>
+        <span class="section-caption">Primeiro módulo ativo</span>
+      </div>
+
+      <a href="cdu5/astronomia/cap1.html" class="featured-card">
+        <div class="featured-top">
+          <span class="tag-gold">★ Módulo de Teste</span>
+          <span class="tag-cdu">CDU 52 • OpenStax</span>
+        </div>
+        <h3 class="featured-title">Astronomia (CDU 52) — Capítulo 1</h3>
+        <p class="featured-desc">
+          Ciência e o Universo: um passeio inicial pelo cosmos, escalas de distância em anos-luz,
+          como a luz revela o passado e o Calendário Cósmico. Inclui resumo em 3 pontos e quiz!
+        </p>
+        <span class="featured-cta">
+          Estudar Capítulo 1
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- Grade Minimalista das Abas da CDU -->
+    <section class="section" id="cdu" aria-labelledby="titulo-cdu">
+      <div class="section-header">
+        <h2 class="section-title" id="titulo-cdu">
+          <span class="accent-dot" aria-hidden="true"></span>
+          Explorar por Áreas (CDU)
+        </h2>
+        <span class="section-caption">Classificação Decimal Universal</span>
+      </div>
+
+      <div class="cdu-grid" id="cduGrid">
+        <!-- CDU 0 -->
+        <article class="cdu-card cdu-card--soon" data-keywords="0 geral metodos pesquisa informacao tecnologia computacao" data-title="0 — Geral e Métodos" tabindex="0">
+          <div class="cdu-head">
+            <span class="cdu-code">0</span>
+            <span class="cdu-status cdu-status--soon">Em breve</span>
+          </div>
+          <h3 class="cdu-title">0 — Geral e Métodos</h3>
+          <p class="cdu-sub">Metodologia científica, informação, lógica e fundamentos do conhecimento.</p>
+        </article>
+
+        <!-- CDU 1 -->
+        <article class="cdu-card cdu-card--soon" data-keywords="1 filosofia psicologia pensamento etica mente" data-title="1 — Filosofia e Psicologia" tabindex="0">
+          <div class="cdu-head">
+            <span class="cdu-code">1</span>
+            <span class="cdu-status cdu-status--soon">Em breve</span>
+          </div>
+          <h3 class="cdu-title">1 — Filosofia e Psicologia</h3>
+          <p class="cdu-sub">Teoria do conhecimento, ética, comportamento humano e processos mentais.</p>
+        </article>
+
+        <!-- CDU 3 -->
+        <article class="cdu-card cdu-card--soon" data-keywords="3 ciencias sociais sociologia economia politica direito educacao" data-title="3 — Ciências Sociais" tabindex="0">
+          <div class="cdu-head">
+            <span class="cdu-code">3</span>
+            <span class="cdu-status cdu-status--soon">Em breve</span>
+          </div>
+          <h3 class="cdu-title">3 — Ciências Sociais</h3>
+          <p class="cdu-sub">Sociologia, economia, cidadania, política e organização das sociedades.</p>
+        </article>
+
+        <!-- CDU 5 (Ativa para o teste) -->
+        <article id="cdu-5" class="cdu-card cdu-card--active" data-keywords="5 ciencias naturais matematica fisica quimica biologia astronomia universo cdu 52 openstax capitulo 1" data-title="5 — Ciências Naturais e Matemática">
+          <div class="cdu-head">
+            <span class="cdu-code">5</span>
+            <span class="cdu-status cdu-status--active">Destaque OpenStax • Ativa</span>
+          </div>
+          <h3 class="cdu-title">5 — Ciências Naturais e Matemática</h3>
+          <p class="cdu-sub">Astronomia, Física, Química, Biologia e Matemática com base nos livros OpenStax.</p>
+          <div class="cdu-links">
+            <a href="cdu5/astronomia/cap1.html" class="module-pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              Astronomia (CDU 52) • Cap. 1
+            </a>
+          </div>
+        </article>
+
+        <!-- CDU 6 -->
+        <article class="cdu-card cdu-card--soon" data-keywords="6 ciencias aplicadas tecnologia engenharia medicina saude" data-title="6 — Ciências Aplicadas" tabindex="0">
+          <div class="cdu-head">
+            <span class="cdu-code">6</span>
+            <span class="cdu-status cdu-status--soon">Em breve</span>
+          </div>
+          <h3 class="cdu-title">6 — Ciências Aplicadas</h3>
+          <p class="cdu-sub">Engenharias, saúde, biotecnologia e aplicações práticas da ciência.</p>
+        </article>
+
+        <!-- CDU 7 -->
+        <article class="cdu-card cdu-card--soon" data-keywords="7 artes esportes musica pintura arquitetura educacao fisica" data-title="7 — Artes e Esportes" tabindex="0">
+          <div class="cdu-head">
+            <span class="cdu-code">7</span>
+            <span class="cdu-status cdu-status--soon">Em breve</span>
+          </div>
+          <h3 class="cdu-title">7 — Artes e Esportes</h3>
+          <p class="cdu-sub">Expressão artística, história da arte, música e cultura corporal.</p>
+        </article>
+
+        <!-- CDU 8 -->
+        <article class="cdu-card cdu-card--soon" data-keywords="8 linguagens literatura portugues redacao idiomas gramatica" data-title="8 — Linguagens e Literatura" tabindex="0">
+          <div class="cdu-head">
+            <span class="cdu-code">8</span>
+            <span class="cdu-status cdu-status--soon">Em breve</span>
+          </div>
+          <h3 class="cdu-title">8 — Linguagens e Literatura</h3>
+          <p class="cdu-sub">Língua portuguesa, interpretação textual, literatura e línguas estrangeiras.</p>
+        </article>
+
+        <!-- CDU 9 -->
+        <article class="cdu-card cdu-card--soon" data-keywords="9 historia geografia brasil mundo cartografia" data-title="9 — História e Geografia" tabindex="0">
+          <div class="cdu-head">
+            <span class="cdu-code">9</span>
+            <span class="cdu-status cdu-status--soon">Em breve</span>
+          </div>
+          <h3 class="cdu-title">9 — História e Geografia</h3>
+          <p class="cdu-sub">Processos históricos, geopolítica, território e sociedades no tempo e espaço.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé limpo -->
+  <footer class="site-footer">
+    <div class="container">
+      Conteúdo baseado no OpenStax • Licença CC BY 4.0 • Mundo Aberto
+    </div>
+  </footer>
+
+  <!-- Barra de navegação inferior minimalista -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="#topo" class="bottom-nav-item active" id="navInicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Início</span>
+    </a>
+    <button type="button" class="bottom-nav-item" id="navPesquisar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <span>Pesquisar</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="navSobre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <span>Sobre</span>
+    </button>
+  </nav>
+
+  <!-- Modal Sobre / Aviso -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modalTitle">Sobre o Mundo Aberto</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fechar janela">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <p>
+          O <strong>Mundo Aberto - Enciclopédia do Estudante</strong> é um portal gratuito voltado para estudantes do Ensino Médio, organizado segundo a <strong>CDU (Classificação Decimal Universal)</strong>.
+        </p>
+        <p>
+          Nesta fase inicial de testes, a área <strong>5 — Ciências Naturais e Matemática</strong> está ativa com o módulo <strong>Astronomia (CDU 52) — Capítulo 1</strong>, adaptado a partir do livro <em>Astronomy 2e</em> do projeto OpenStax (licença Creative Commons CC BY 4.0).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const searchFeedback = document.getElementById('searchFeedback');
+      const cduCards = Array.from(document.querySelectorAll('#cduGrid .cdu-card'));
+      const featuredSection = document.getElementById('destaques');
+
+      const modal = document.getElementById('infoModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      const defaultAboutHtml = modalBody.innerHTML;
+
+      function normalize(str) {
+        return str
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function filterContent() {
+        const raw = searchInput.value.trim();
+        const query = normalize(raw);
+
+        clearBtn.classList.toggle('visible', raw.length > 0);
+
+        if (!query) {
+          cduCards.forEach((card) => card.classList.remove('is-hidden'));
+          featuredSection.style.display = '';
+          searchFeedback.classList.remove('visible');
+          searchFeedback.textContent = '';
+          return;
+        }
+
+        let visibleCount = 0;
+        cduCards.forEach((card) => {
+          const text = normalize(card.textContent + ' ' + (card.dataset.keywords || ''));
+          const match = text.includes(query);
+          card.classList.toggle('is-hidden', !match);
+          if (match) visibleCount++;
+        });
+
+        const featuredMatch = normalize(featuredSection.textContent).includes(query);
+        featuredSection.style.display = featuredMatch ? '' : 'none';
+
+        searchFeedback.classList.add('visible');
+        if (visibleCount === 0 && !featuredMatch) {
+          searchFeedback.textContent = 'Nenhum tópico encontrado para "' + raw + '". Experimente buscar por "Astronomia" ou "CDU 5".';
+        } else {
+          searchFeedback.textContent = 'Exibindo resultados para "' + raw + '".';
+        }
+      }
+
+      searchInput.addEventListener('input', filterContent);
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        filterContent();
+        searchInput.focus();
+      });
+
+      document.getElementById('navPesquisar').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => searchInput.focus(), 200);
+      });
+
+      function openModal(title, htmlContent) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = htmlContent;
+        modal.classList.add('open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      document.getElementById('navSobre').addEventListener('click', function () {
+        openModal('Sobre o Mundo Aberto', defaultAboutHtml);
+      });
+
+      cduCards.forEach((card) => {
+        if (card.classList.contains('cdu-card--soon')) {
+          card.addEventListener('click', function () {
+            const title = card.dataset.title || 'Área em construção';
+            openModal(
+              title,
+              '<p>Esta seção da enciclopédia está sendo preparada e será liberada nas próximas etapas do projeto.</p>' +
+              '<p>Enquanto isso, você já pode testar o módulo ativo em <strong>5 — Ciências Naturais e Matemática</strong>: <a href="cdu5/astronomia/cap1.html" style="color:#0284C7;font-weight:700;text-decoration:underline;">Astronomia (CDU 52) — Capítulo 1</a>.</p>'
+            );
+          });
+        }
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>

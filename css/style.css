@@ -395,26 +395,27 @@ input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 8px;
-  border-radius: var(--radius-sm);
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--navy);
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+  border: 1.5px solid #7DD3FC;
+  color: #0284C7;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
   font-weight: 800;
   font-size: 0.95rem;
 }
 
 .cdu-code svg {
-  width: 18px;
-  height: 18px;
+  width: 36px;
+  height: 36px;
 }
 
 .cdu-card--active .cdu-code {
-  background-color: var(--electric);
+  background: linear-gradient(135deg, var(--electric) 0%, #0369A1 100%);
   border-color: var(--electric);
   color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
 }
 
 .cdu-status {

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-18.1211",
+  "version": "2026-12-18.1227",
   "resourceTypes": [
     { "id": "textos", "order": 1, "title": "Textos", "description": "Artigos, capítulos adaptados e leituras guiadas." },
     { "id": "audios", "order": 2, "title": "Áudios e Podcasts", "description": "Episódios explicativos, resumos falados e entrevistas." },

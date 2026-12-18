@@ -224,14 +224,14 @@
                 {
                   "id": "cap1",
                   "cdu": "52",
-                  "title": "A Ciência e o Universo — Um Passeio Inicial",
-                  "description": "Escalas de distância em anos-luz, como a luz revela o passado, o Calendário Cósmico e revisão.",
+                  "title": "Introdução",
+                  "description": "Primeiros passos na Astronomia: método científico, escalas de distância e história do universo.",
                   "status": "active",
                   "resources": [
                     {
                       "type": "textos",
                       "title": "OpenStax",
-                      "description": "A Ciência e o Universo — Capítulo 1 adaptado do livro Astronomy 2e para o Ensino Médio, com resumo em 3 pontos e quiz interativo.",
+                      "description": "Capítulo 1: A Ciência e o Universo — Um Passeio Inicial (adaptado do livro Astronomy 2e para o Ensino Médio, com resumo em 3 pontos e quiz).",
                       "author": "OpenStax (Astronomy 2e)",
                       "license": "CC BY 4.0",
                       "format": "Leitura HTML + Quiz",

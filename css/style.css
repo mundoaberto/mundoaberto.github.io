@@ -803,6 +803,30 @@ input {
   color: var(--navy-soft);
 }
 
+.article-figure {
+  margin: 14px 0;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  text-align: center;
+}
+
+.article-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+}
+
+.article-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 /* ---------- Quiz CTA & Interactive Card ---------- */
 .quiz-launcher {
   margin: 24px 0 18px;
@@ -1184,4 +1208,12 @@ input {
 
 .modal-body p {
   margin: 0 0 10px;
+}
+
+.modal-version {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-subtle);
 }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261218" />
+  <link rel="stylesheet" href="css/style.css?v=2026-12-18.1211" />
 </head>
 <body id="topo">
   <!-- Cabeçalho com espaço reservado para a logo -->
@@ -160,7 +160,10 @@
           O <strong>Mundo Aberto - Enciclopédia do Estudante</strong> é um portal gratuito voltado para estudantes do Ensino Médio, com conteúdos organizados por áreas do conhecimento.
         </p>
         <p>
-          Nesta fase inicial de testes, a área <strong>Ciências Naturais e Matemática</strong> está ativa com o módulo <strong>Astronomia — Capítulo 1</strong>, adaptado a partir do livro <em>Astronomy 2e</em> do projeto OpenStax (licença Creative Commons CC BY 4.0).
+          Nesta fase inicial, a disciplina <strong>Física</strong> está ativa com o módulo <strong>Astronomia — Introdução</strong>, adaptado a partir do livro <em>Astronomy 2e</em> do projeto OpenStax (licença Creative Commons CC BY 4.0).
+        </p>
+        <p class="modal-version">
+          Versão do portal: <strong id="siteVersion">2026-12-18.1211</strong>
         </p>
       </div>
     </div>
@@ -181,7 +184,8 @@
       const modalTitle = document.getElementById('modalTitle');
       const modalBody = document.getElementById('modalBody');
       const closeModalBtn = document.getElementById('closeModalBtn');
-      const defaultAboutHtml = modalBody.innerHTML;
+      const siteVersionEl = document.getElementById('siteVersion');
+      let defaultAboutHtml = modalBody.innerHTML;
 
       const ICONS = {
         leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>',
@@ -309,6 +313,11 @@
       try {
         const res = await fetch('data/curriculum.json', { cache: 'no-cache' });
         const data = await res.json();
+
+        if (data.version && siteVersionEl) {
+          siteVersionEl.textContent = data.version;
+          defaultAboutHtml = modalBody.innerHTML;
+        }
 
         cduGrid.innerHTML = data.disciplines.map((disc) => {
           const isActive = disc.status === 'active';

@@ -1,13 +1,14 @@
 {
   "resourceTypes": [
-    { "id": "textos", "order": 1, "title": "1. Textos", "shortTitle": "Textos", "description": "Artigos, capítulos adaptados e leituras guiadas." },
-    { "id": "audios", "order": 2, "title": "2. Áudios e Podcasts", "shortTitle": "Áudios e Podcasts", "description": "Episódios explicativos, resumos falados e entrevistas." },
-    { "id": "videoaulas", "order": 3, "title": "3. Videoaulas", "shortTitle": "Videoaulas", "description": "Aulas em vídeo, documentários e demonstrações." },
-    { "id": "slides", "order": 4, "title": "4. Slides", "shortTitle": "Slides", "description": "Apresentações de aula e materiais visuais." },
-    { "id": "modelos-3d", "order": 5, "title": "5. Modelos 3D", "shortTitle": "Modelos 3D", "description": "Arquivos STL/3MF para impressão 3D e modelos espaciais." },
-    { "id": "quizzes", "order": 6, "title": "6. Quizzes e Exercícios", "shortTitle": "Quizzes e Exercícios", "description": "Quizzes interativos, listas e questões comentadas." },
-    { "id": "sequencias", "order": 7, "title": "7. Sequências Didáticas", "shortTitle": "Sequências Didáticas", "description": "Planos de aula, roteiros experimentais e guias docentes." },
-    { "id": "simulacoes", "order": 8, "title": "8. Simulações", "shortTitle": "Simulações", "description": "Laboratórios virtuais e simuladores interativos." }
+    { "id": "textos", "order": 1, "title": "Textos", "description": "Artigos, capítulos adaptados e leituras guiadas." },
+    { "id": "audios", "order": 2, "title": "Áudios e Podcasts", "description": "Episódios explicativos, resumos falados e entrevistas." },
+    { "id": "videoaulas", "order": 3, "title": "Videoaulas", "description": "Aulas em vídeo, documentários e demonstrações." },
+    { "id": "slides", "order": 4, "title": "Slides", "description": "Apresentações de aula e materiais visuais." },
+    { "id": "modelos-3d", "order": 5, "title": "Modelos 3D", "description": "Arquivos STL/3MF para impressão 3D e modelos espaciais." },
+    { "id": "quizzes", "order": 6, "title": "Quizzes e Exercícios", "description": "Quizzes interativos, listas e questões comentadas." },
+    { "id": "sequencias", "order": 7, "title": "Sequências Didáticas", "description": "Planos de aula, roteiros experimentais e guias docentes." },
+    { "id": "simulacoes", "order": 8, "title": "Simulações", "description": "Laboratórios virtuais e simuladores interativos." },
+    { "id": "jogos", "order": 9, "title": "Jogos", "description": "Jogos educativos e atividades gamificadas." }
   ],
   "disciplines": [
     {
@@ -229,8 +230,8 @@
                   "resources": [
                     {
                       "type": "textos",
-                      "title": "OpenStax: A Ciência e o Universo",
-                      "description": "Capítulo 1 adaptado do livro Astronomy 2e para o Ensino Médio, com resumo em 3 pontos e quiz interativo.",
+                      "title": "OpenStax",
+                      "description": "A Ciência e o Universo — Capítulo 1 adaptado do livro Astronomy 2e para o Ensino Médio, com resumo em 3 pontos e quiz interativo.",
                       "author": "OpenStax (Astronomy 2e)",
                       "license": "CC BY 4.0",
                       "format": "Leitura HTML + Quiz",

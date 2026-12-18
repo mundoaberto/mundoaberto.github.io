@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261218" />
 </head>
 <body id="topo">
   <!-- Cabeçalho padrão -->
@@ -56,9 +56,7 @@
         <span class="section-caption" id="sectionCaption"></span>
       </div>
 
-      <div id="formatFilterBar" class="filter-bar" style="display: none;"></div>
       <div class="cdu-grid" id="contentGrid"></div>
-      <div id="catalogExtra"></div>
     </section>
   </main>
 
@@ -102,7 +100,7 @@
       const frenteId = params.get('f');
       const blockId = params.get('b');
       const topicId = params.get('t');
-      const typeFilter = params.get('type');
+      const categoryId = params.get('cat');
 
       const breadcrumbNav = document.getElementById('breadcrumbNav');
       const headerSubtitle = document.getElementById('headerSubtitle');
@@ -111,19 +109,18 @@
       const heroDesc = document.getElementById('heroDesc');
       const sectionTitleText = document.getElementById('sectionTitleText');
       const sectionCaption = document.getElementById('sectionCaption');
-      const formatFilterBar = document.getElementById('formatFilterBar');
       const contentGrid = document.getElementById('contentGrid');
-      const catalogExtra = document.getElementById('catalogExtra');
 
       const DEFAULT_RESOURCE_TYPES = [
-        { id: 'textos', order: 1, title: '1. Textos', shortTitle: 'Textos', description: 'Artigos, capítulos adaptados e leituras guiadas.' },
-        { id: 'audios', order: 2, title: '2. Áudios e Podcasts', shortTitle: 'Áudios e Podcasts', description: 'Episódios explicativos e resumos falados.' },
-        { id: 'videoaulas', order: 3, title: '3. Videoaulas', shortTitle: 'Videoaulas', description: 'Aulas em vídeo e demonstrações.' },
-        { id: 'slides', order: 4, title: '4. Slides', shortTitle: 'Slides', description: 'Apresentações de aula e materiais visuais.' },
-        { id: 'modelos-3d', order: 5, title: '5. Modelos 3D', shortTitle: 'Modelos 3D', description: 'Arquivos STL/3MF para impressão 3D.' },
-        { id: 'quizzes', order: 6, title: '6. Quizzes e Exercícios', shortTitle: 'Quizzes e Exercícios', description: 'Quizzes interativos e listas de exercícios.' },
-        { id: 'sequencias', order: 7, title: '7. Sequências Didáticas', shortTitle: 'Sequências Didáticas', description: 'Planos de aula e roteiros para docentes.' },
-        { id: 'simulacoes', order: 8, title: '8. Simulações', shortTitle: 'Simulações', description: 'Laboratórios virtuais e simuladores.' }
+        { id: 'textos', order: 1, title: 'Textos', description: 'Artigos, capítulos adaptados e leituras guiadas.' },
+        { id: 'audios', order: 2, title: 'Áudios e Podcasts', description: 'Episódios explicativos, resumos falados e entrevistas.' },
+        { id: 'videoaulas', order: 3, title: 'Videoaulas', description: 'Aulas em vídeo, documentários e demonstrações.' },
+        { id: 'slides', order: 4, title: 'Slides', description: 'Apresentações de aula e materiais visuais.' },
+        { id: 'modelos-3d', order: 5, title: 'Modelos 3D', description: 'Arquivos STL/3MF para impressão 3D e modelos espaciais.' },
+        { id: 'quizzes', order: 6, title: 'Quizzes e Exercícios', description: 'Quizzes interativos, listas e questões comentadas.' },
+        { id: 'sequencias', order: 7, title: 'Sequências Didáticas', description: 'Planos de aula, roteiros experimentais e guias docentes.' },
+        { id: 'simulacoes', order: 8, title: 'Simulações', description: 'Laboratórios virtuais e simuladores interativos.' },
+        { id: 'jogos', order: 9, title: 'Jogos', description: 'Jogos educativos e atividades gamificadas.' }
       ];
 
       function escapeHtml(value) {
@@ -164,37 +161,12 @@
         return [];
       }
 
-      function collectFrenteResources(frente) {
-        const list = [];
+      function countFrenteResources(frente) {
         if (Array.isArray(frente.blocks) && frente.blocks.length > 0) {
-          frente.blocks.forEach((block) => {
-            const blockPrefix = block.number ? block.number + '. ' : '';
-            (block.topics || []).forEach((topic, idx) => {
-              const tId = getTopicId(topic, idx);
-              getTopicResources(topic).forEach((res) => {
-                list.push({
-                  res: res,
-                  blockId: block.id,
-                  topicId: tId,
-                  contextPath: blockPrefix + block.title + ' › ' + topic.title
-                });
-              });
-            });
-          });
-        } else {
-          (frente.topics || []).forEach((topic, idx) => {
-            const tId = getTopicId(topic, idx);
-            getTopicResources(topic).forEach((res) => {
-              list.push({
-                res: res,
-                blockId: null,
-                topicId: tId,
-                contextPath: topic.title
-              });
-            });
-          });
+          return frente.blocks.reduce((sum, b) =>
+            sum + (b.topics || []).reduce((s, t) => s + getTopicResources(t).length, 0), 0);
         }
-        return list;
+        return (frente.topics || []).reduce((s, t) => s + getTopicResources(t).length, 0);
       }
 
       function getActionLabel(url) {
@@ -204,8 +176,8 @@
         return 'Acessar material';
       }
 
-      function renderResourceCard(res, resourceTypesMap, contextPath) {
-        const typeInfo = resourceTypesMap[res.type] || { title: res.type || 'Material' };
+      function renderResourceItemCard(res, idx) {
+        const num = idx + 1;
         const isExternal = /^https?:\/\//i.test(res.url || '');
         const hasUrl = Boolean(res.url);
         const ctaLabel = getActionLabel(res.url);
@@ -215,16 +187,15 @@
         if (res.license) metaChips.push('<span class="resource-tag">Licença: ' + escapeHtml(res.license) + '</span>');
         if (res.format) metaChips.push('<span class="resource-tag">' + escapeHtml(res.format) + '</span>');
 
-        const audienceBadge = res.audience
+        const rightBadge = res.audience
           ? '<span class="cdu-status cdu-status--active">' + escapeHtml(res.audience) + '</span>'
           : '<span class="cdu-status cdu-status--active">Disponível</span>';
 
         const cardBody =
           '<div class="cdu-head">' +
-            '<span class="cdu-pill">' + escapeHtml(typeInfo.title) + '</span>' +
-            audienceBadge +
+            '<span class="cdu-code" aria-hidden="true" style="width:42px;height:42px;font-size:0.9rem;">' + num + '</span>' +
+            rightBadge +
           '</div>' +
-          (contextPath ? '<p class="result-path">' + escapeHtml(contextPath) + '</p>' : '') +
           '<h3 class="cdu-title">' + escapeHtml(res.title) + '</h3>' +
           (res.description ? '<p class="cdu-sub">' + escapeHtml(res.description) + '</p>' : '') +
           (metaChips.length ? '<div class="resource-meta">' + metaChips.join('') + '</div>' : '') +
@@ -238,13 +209,13 @@
         return '<a href="' + escapeHtml(res.url) + '"' + externalAttrs + ' class="cdu-card cdu-card--active" style="text-decoration:none;">' + cardBody + '</a>';
       }
 
-      function renderTopicCard(topic, idx, disciplineId, frenteId, blockId) {
+      function renderTopicCard(topic, idx, dId, fId, bId) {
         const tId = getTopicId(topic, idx);
         const resources = getTopicResources(topic);
         const isActive = topic.status === 'active' || resources.length > 0;
-        const href = 'disciplina.html?d=' + encodeURIComponent(disciplineId) +
-          '&f=' + encodeURIComponent(frenteId) +
-          (blockId ? '&b=' + encodeURIComponent(blockId) : '') +
+        const href = 'disciplina.html?d=' + encodeURIComponent(dId) +
+          '&f=' + encodeURIComponent(fId) +
+          (bId ? '&b=' + encodeURIComponent(bId) : '') +
           '&t=' + encodeURIComponent(tId);
 
         const countPill = resources.length > 0
@@ -262,13 +233,13 @@
             '</div>' +
             '<h3 class="cdu-title">' + escapeHtml(topic.title) + '</h3>' +
             (topic.description ? '<p class="cdu-sub">' + escapeHtml(topic.description) + '</p>' : '') +
-            (isActive ? '<span class="featured-cta" style="margin-top:8px;">Abrir catálogo &rarr;</span>' : '') +
+            (isActive ? '<span class="featured-cta" style="margin-top:8px;">Ver recursos &rarr;</span>' : '') +
           '</a>'
         );
       }
 
       function countFrenteTotals(frente) {
-        const resourceCount = collectFrenteResources(frente).length;
+        const resourceCount = countFrenteResources(frente);
         const resourceSuffix = resourceCount > 0
           ? ' • ' + resourceCount + (resourceCount === 1 ? ' recurso' : ' recursos')
           : '';
@@ -281,70 +252,16 @@
         return (topicCount ? topicCount + ' tópico(s)' : 'Em preparação') + resourceSuffix;
       }
 
-      function renderTopicCatalog(topic, resourceTypes, resourceTypesMap) {
-        const resources = getTopicResources(topic);
-        const grouped = {};
-        resourceTypes.forEach((rt) => { grouped[rt.id] = []; });
-        resources.forEach((res) => {
-          const key = grouped[res.type] ? res.type : 'textos';
-          grouped[key].push(res);
-        });
-
-        const activeGroups = resourceTypes.filter((rt) => grouped[rt.id].length > 0);
-        const emptyGroups = resourceTypes.filter((rt) => grouped[rt.id].length === 0);
-
-        sectionTitleText.textContent = 'Catálogo de Produtos do Tópico';
-        sectionCaption.textContent = resources.length
-          ? resources.length + (resources.length === 1 ? ' material disponível' : ' materiais disponíveis')
-          : 'Aguardando primeiros materiais';
-
-        if (activeGroups.length > 0) {
-          contentGrid.style.display = 'none';
-          catalogExtra.innerHTML =
-            '<div class="catalog-stack">' +
-              activeGroups.map((rt) => (
-                '<section>' +
-                  '<h3 class="catalog-group-title">' + escapeHtml(rt.title) + ' <span class="cdu-pill">' + grouped[rt.id].length + '</span></h3>' +
-                  '<div class="cdu-grid">' +
-                    grouped[rt.id].map((res) => renderResourceCard(res, resourceTypesMap, '')).join('') +
-                  '</div>' +
-                '</section>'
-              )).join('') +
-              (emptyGroups.length > 0
-                ? '<div class="catalog-soon-box">' +
-                    '<p class="catalog-soon-title">Outras coleções previstas para este tópico (ainda sem arquivos):</p>' +
-                    '<div class="catalog-soon-list">' +
-                      emptyGroups.map((rt) => '<span class="catalog-soon-chip">' + escapeHtml(rt.title) + '</span>').join('') +
-                    '</div>' +
-                  '</div>'
-                : '') +
-            '</div>';
-        } else {
-          contentGrid.innerHTML =
-            '<article class="cdu-card cdu-card--soon" style="grid-column: 1 / -1;">' +
-              '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em preparação</span></div>' +
-              '<h3 class="cdu-title">Catálogo ainda vazio para este tópico</h3>' +
-              '<p class="cdu-sub">Os professores estão selecionando e produzindo materiais abertos para esta página.</p>' +
-            '</article>';
-
-          catalogExtra.innerHTML =
-            '<div class="catalog-soon-box" style="margin-top:14px;">' +
-              '<p class="catalog-soon-title">Coleções padronizadas que poderão ser publicadas aqui:</p>' +
-              '<div class="catalog-soon-list">' +
-                resourceTypes.map((rt) => '<span class="catalog-soon-chip">' + escapeHtml(rt.title) + '</span>').join('') +
-              '</div>' +
-            '</div>';
-        }
-      }
-
       try {
-        const res = await fetch('data/curriculum.json');
+        const res = await fetch('data/curriculum.json', { cache: 'no-cache' });
         const data = await res.json();
         const resourceTypes = Array.isArray(data.resourceTypes) && data.resourceTypes.length > 0
           ? data.resourceTypes
           : DEFAULT_RESOURCE_TYPES;
         const resourceTypesMap = {};
-        resourceTypes.forEach((rt) => { resourceTypesMap[rt.id] = rt; });
+        resourceTypes.forEach((rt, idx) => {
+          resourceTypesMap[rt.id] = Object.assign({ order: idx + 1 }, rt);
+        });
 
         const discipline = data.disciplines.find((d) => d.id === disciplineId);
 
@@ -357,7 +274,7 @@
           return;
         }
 
-        // Nível 5: Catálogo de Produtos do Tópico (com ou sem Bloco intermediário)
+        // Nível 5 / 6: Tópico selecionado -> Recursos (1..9) ou Itens da categoria escolhida
         if (frenteId && topicId) {
           const frente = (discipline.frentes || []).find((f) => f.id === frenteId);
           if (!frente) {
@@ -384,6 +301,57 @@
           }
 
           const blockLabel = block ? ((block.number ? block.number + '. ' : '') + block.title) : '';
+          const topicUrl = 'disciplina.html?d=' + encodeURIComponent(discipline.id) +
+            '&f=' + encodeURIComponent(frente.id) +
+            (block ? '&b=' + encodeURIComponent(block.id) : '') +
+            '&t=' + encodeURIComponent(topicId);
+          const resources = getTopicResources(topic);
+
+          // Nível 6: Categoria específica (ex: 1 Textos -> 1 OpenStax)
+          if (categoryId && resourceTypesMap[categoryId]) {
+            const cat = resourceTypesMap[categoryId];
+            const catTitle = cat.order + ' ' + cat.title;
+            const items = resources.filter((r) => (r.type || 'textos') === cat.id);
+
+            document.title = catTitle + ' — ' + topic.title + ' | Mundo Aberto';
+            headerSubtitle.textContent = topic.title + ' • ' + catTitle;
+
+            breadcrumbNav.innerHTML =
+              '<a href="index.html">Início</a>' +
+              '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+              '<a href="disciplina.html?d=' + encodeURIComponent(discipline.id) + '">' + escapeHtml(discipline.title) + '</a>' +
+              '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+              '<a href="disciplina.html?d=' + encodeURIComponent(discipline.id) + '&f=' + encodeURIComponent(frente.id) + '">' + escapeHtml(frente.title) + '</a>' +
+              (block
+                ? '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+                  '<a href="disciplina.html?d=' + encodeURIComponent(discipline.id) + '&f=' + encodeURIComponent(frente.id) + '&b=' + encodeURIComponent(block.id) + '">' + escapeHtml(blockLabel) + '</a>'
+                : '') +
+              '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+              '<a href="' + topicUrl + '">' + escapeHtml(topic.title) + '</a>' +
+              '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+              '<span aria-current="page">' + escapeHtml(catTitle) + '</span>';
+
+            heroKicker.textContent = discipline.title + ' • ' + topic.title;
+            heroTitle.textContent = catTitle;
+            heroDesc.textContent = cat.description || '';
+            sectionTitleText.textContent = 'Materiais em ' + cat.title;
+            sectionCaption.textContent = items.length ? items.length + ' disponível(is)' : 'Em preparação';
+
+            if (items.length === 0) {
+              contentGrid.innerHTML =
+                '<article class="cdu-card cdu-card--soon">' +
+                  '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em breve</span></div>' +
+                  '<h3 class="cdu-title">Ainda não há itens em ' + escapeHtml(catTitle) + '</h3>' +
+                  '<p class="cdu-sub">Os professores ainda não publicaram materiais desta categoria para este tópico.</p>' +
+                '</article>';
+              return;
+            }
+
+            contentGrid.innerHTML = items.map(renderResourceItemCard).join('');
+            return;
+          }
+
+          // Nível 5: Tela do Tópico mostrando as 9 categorias em "Recursos:"
           document.title = topic.title + ' — ' + discipline.title + ' | Mundo Aberto';
           headerSubtitle.textContent = discipline.title + ' • ' + topic.title;
 
@@ -402,13 +370,36 @@
 
           heroKicker.textContent = discipline.title + ' • ' + frente.title + (blockLabel ? ' • ' + blockLabel : '');
           heroTitle.textContent = topic.title;
-          heroDesc.textContent = topic.description || 'Catálogo de materiais abertos organizados por formato para estudantes e professores.';
+          heroDesc.textContent = topic.description || 'Escolha uma categoria abaixo para acessar os materiais disponíveis deste tópico.';
+          sectionTitleText.textContent = 'Recursos';
+          sectionCaption.textContent = resources.length
+            ? resources.length + (resources.length === 1 ? ' item disponível' : ' itens disponíveis')
+            : '9 categorias';
 
-          renderTopicCatalog(topic, resourceTypes, resourceTypesMap);
+          contentGrid.innerHTML = resourceTypes.map((rt, idx) => {
+            const num = rt.order || (idx + 1);
+            const count = resources.filter((r) => (r.type || 'textos') === rt.id).length;
+            const isActive = count > 0;
+            const catHref = topicUrl + '&cat=' + encodeURIComponent(rt.id);
+            const statusBadge = isActive
+              ? '<span class="cdu-status cdu-status--active">' + count + (count === 1 ? ' disponível' : ' disponíveis') + '</span>'
+              : '<span class="cdu-status cdu-status--soon">Em breve</span>';
+
+            return (
+              '<a href="' + catHref + '" class="cdu-card ' + (isActive ? 'cdu-card--active' : 'cdu-card--soon') + '" style="text-decoration:none;">' +
+                '<div class="cdu-head">' +
+                  '<span class="cdu-code" aria-hidden="true" style="width:42px;height:42px;font-size:0.9rem;">' + num + '</span>' +
+                  statusBadge +
+                '</div>' +
+                '<h3 class="cdu-title">' + escapeHtml(rt.title) + '</h3>' +
+                '<p class="cdu-sub">' + escapeHtml(rt.description || '') + '</p>' +
+              '</a>'
+            );
+          }).join('');
           return;
         }
 
-        // Nível 4: Bloco específico dentro de uma Frente (ex: Física > Astronomia > Bloco 5)
+        // Nível 4: Bloco específico dentro de uma Frente (mostra apenas os Tópicos)
         if (frenteId && blockId) {
           const frente = (discipline.frentes || []).find((f) => f.id === frenteId);
           const block = frente && (frente.blocks || []).find((b) => b.id === blockId);
@@ -456,7 +447,7 @@
           return;
         }
 
-        // Nível 3: Frente específica (lista Blocos/Tópicos OU filtra por Tipo de Produto)
+        // Nível 3: Frente específica (mostra apenas Blocos ou Tópicos, sem mistura de filtros)
         if (frenteId) {
           const frente = (discipline.frentes || []).find((f) => f.id === frenteId);
           if (!frente) {
@@ -464,74 +455,8 @@
             return;
           }
 
-          const allFrenteResources = collectFrenteResources(frente);
-          const countsByType = {};
-          resourceTypes.forEach((rt) => { countsByType[rt.id] = 0; });
-          allFrenteResources.forEach((entry) => {
-            const key = countsByType[entry.res.type] !== undefined ? entry.res.type : 'textos';
-            countsByType[key]++;
-          });
-
-          const activeTypeInfo = typeFilter ? resourceTypesMap[typeFilter] : null;
           const baseFrenteUrl = 'disciplina.html?d=' + encodeURIComponent(discipline.id) + '&f=' + encodeURIComponent(frente.id);
-
-          // Exibir barra de filtros por tipo de produto
           const hasBlocks = Array.isArray(frente.blocks) && frente.blocks.length > 0;
-          const primaryViewLabel = hasBlocks ? 'Blocos (' + frente.blocks.length + ')' : 'Tópicos (' + (frente.topics ? frente.topics.length : 0) + ')';
-
-          formatFilterBar.style.display = 'flex';
-          formatFilterBar.innerHTML =
-            '<a href="' + baseFrenteUrl + '" class="filter-pill ' + (!activeTypeInfo ? 'active' : '') + '">' +
-              escapeHtml(primaryViewLabel) +
-            '</a>' +
-            resourceTypes.map((rt) => {
-              const count = countsByType[rt.id] || 0;
-              const isSelected = activeTypeInfo && activeTypeInfo.id === rt.id;
-              return (
-                '<a href="' + baseFrenteUrl + '&type=' + encodeURIComponent(rt.id) + '" class="filter-pill ' + (isSelected ? 'active' : '') + '">' +
-                  '<span>' + escapeHtml(rt.title) + '</span>' +
-                  '<span class="filter-pill-count">' + count + '</span>' +
-                '</a>'
-              );
-            }).join('');
-
-          // Modo filtro por Tipo de Produto (ex: Início > Física > Astronomia e Cosmologia > 1. Textos)
-          if (activeTypeInfo) {
-            document.title = activeTypeInfo.title + ' — ' + frente.title + ' | Mundo Aberto';
-            headerSubtitle.textContent = discipline.title + ' • ' + frente.title + ' • ' + activeTypeInfo.shortTitle;
-
-            breadcrumbNav.innerHTML =
-              '<a href="index.html">Início</a>' +
-              '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
-              '<a href="disciplina.html?d=' + encodeURIComponent(discipline.id) + '">' + escapeHtml(discipline.title) + '</a>' +
-              '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
-              '<a href="' + baseFrenteUrl + '">' + escapeHtml(frente.title) + '</a>' +
-              '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
-              '<span aria-current="page">' + escapeHtml(activeTypeInfo.title) + '</span>';
-
-            heroKicker.textContent = discipline.title + ' • ' + frente.title;
-            heroTitle.textContent = activeTypeInfo.title;
-            heroDesc.textContent = activeTypeInfo.description;
-
-            const filtered = allFrenteResources.filter((entry) => entry.res.type === activeTypeInfo.id);
-            sectionTitleText.textContent = 'Materiais em ' + activeTypeInfo.shortTitle;
-            sectionCaption.textContent = filtered.length + ' encontrado(s)';
-
-            if (filtered.length === 0) {
-              contentGrid.innerHTML =
-                '<article class="cdu-card cdu-card--soon" style="grid-column: 1 / -1;">' +
-                  '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em breve</span></div>' +
-                  '<h3 class="cdu-title">Ainda não há itens em ' + escapeHtml(activeTypeInfo.title) + '</h3>' +
-                  '<p class="cdu-sub">Assim que novos materiais deste formato forem catalogados em ' + escapeHtml(frente.title) + ', eles aparecerão automaticamente aqui.</p>' +
-                '</article>';
-              return;
-            }
-
-            contentGrid.innerHTML = filtered.map((entry) =>
-              renderResourceCard(entry.res, resourceTypesMap, entry.contextPath)
-            ).join('');
-            return;
-          }
 
           document.title = frente.title + ' — ' + discipline.title + ' | Mundo Aberto';
           headerSubtitle.textContent = discipline.title + ' • ' + frente.title;
@@ -547,7 +472,6 @@
           heroTitle.textContent = frente.title;
           heroDesc.textContent = frente.description;
 
-          // Se a frente possui Blocos (ex: Física)
           if (hasBlocks) {
             sectionTitleText.textContent = 'Blocos de Conteúdo';
             sectionCaption.textContent = frente.blocks.length + ' bloco(s)';
@@ -578,7 +502,6 @@
             return;
           }
 
-          // Padrão: frente com tópicos diretos
           sectionTitleText.textContent = 'Tópicos';
           sectionCaption.textContent = (frente.topics && frente.topics.length) ? frente.topics.length + ' tópico(s)' : 'Em preparação';
 
@@ -624,7 +547,7 @@
         }
 
         contentGrid.innerHTML = frentes.map((frente, idx) => {
-          const isActive = frente.status === 'active' || collectFrenteResources(frente).length > 0;
+          const isActive = frente.status === 'active' || countFrenteResources(frente) > 0;
           const href = 'disciplina.html?d=' + encodeURIComponent(discipline.id) + '&f=' + encodeURIComponent(frente.id);
           const statusBadge = isActive
             ? '<span class="cdu-status cdu-status--active">Ativa</span>'

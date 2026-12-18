@@ -129,104 +129,595 @@
     {
       "id": "fisica",
       "title": "Física",
-      "description": "Das leis do movimento ao cosmos: mecânica, termologia, óptica, ondas, eletromagnetismo e astronomia.",
+      "description": "Das bases científicas e metrologia ao cosmos: mecânica, termologia, óptica, ondas, eletromagnetismo, física moderna e energia.",
       "icon": "atom",
       "status": "active",
       "frentes": [
         {
+          "id": "fundamentos-e-metrologia",
+          "title": "Fundamentos da Ciência e Metrologia",
+          "description": "Filosofia da ciência, método científico, notação científica, ordem de grandeza e Sistema Internacional em três níveis progressivos.",
+          "status": "soon",
+          "blocks": [
+            {
+              "id": "filosofia-da-ciencia",
+              "number": 1,
+              "title": "Filosofia da Ciência",
+              "description": "Método científico, história e evolução do conhecimento científico e introdução à Física.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "001.8", "title": "Método Científico", "status": "soon" },
+                { "cdu": "509", "title": "História da Ciência", "status": "soon" },
+                { "cdu": "530.9", "title": "Evolução do Conhecimento Científico", "status": "soon" },
+                { "cdu": "53", "title": "Introdução à Física", "status": "soon" }
+              ]
+            },
+            {
+              "id": "metrologia-nivel-1",
+              "number": 2,
+              "title": "Metrologia — Nível 1",
+              "description": "Base inicial de medição: notação científica, ordem de grandeza, unidades de medida e SI (Etapa I).",
+              "status": "soon",
+              "topics": [
+                { "cdu": "511", "title": "Notação Científica I", "status": "soon" },
+                { "cdu": "511", "title": "Ordem de Grandeza I", "status": "soon" },
+                { "cdu": "531.71", "title": "Unidades de Medida I", "status": "soon" },
+                { "cdu": "531.71", "title": "Sistema Internacional de Unidades I", "status": "soon" }
+              ]
+            },
+            {
+              "id": "metrologia-nivel-2",
+              "number": 3,
+              "title": "Metrologia — Nível 2",
+              "description": "Aprofundamento do método científico, notação científica, ordem de grandeza e conversões no SI (Etapa II).",
+              "status": "soon",
+              "topics": [
+                { "cdu": "53", "title": "Introdução à Física II", "status": "soon" },
+                { "cdu": "001.8", "title": "Método Científico II", "status": "soon" },
+                { "cdu": "511", "title": "Notação Científica II", "status": "soon" },
+                { "cdu": "511", "title": "Ordem de Grandeza II", "status": "soon" },
+                { "cdu": "531.71", "title": "Unidades de Medida II", "status": "soon" },
+                { "cdu": "531.71", "title": "Sistema Internacional II", "status": "soon" }
+              ]
+            },
+            {
+              "id": "metrologia-nivel-3",
+              "number": 4,
+              "title": "Metrologia — Nível 3",
+              "description": "Consolidação científica e metrológica aplicada à Física do Ensino Médio (Etapa III).",
+              "status": "soon",
+              "topics": [
+                { "cdu": "53", "title": "Introdução à Física III", "status": "soon" },
+                { "cdu": "001.8", "title": "Método Científico III", "status": "soon" },
+                { "cdu": "511", "title": "Notação Científica III", "status": "soon" },
+                { "cdu": "511", "title": "Ordem de Grandeza III", "status": "soon" },
+                { "cdu": "531.71", "title": "Unidades de Medida III", "status": "soon" },
+                { "cdu": "531.71", "title": "Sistema Internacional III", "status": "soon" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "astronomia-e-astrofisica",
+          "title": "Astronomia e Cosmologia",
+          "description": "Sistema Terra-Lua-Sol, Leis de Kepler, evolução estelar, galáxias, Big Bang e cosmologia.",
+          "status": "active",
+          "blocks": [
+            {
+              "id": "astronomia",
+              "number": 5,
+              "title": "Astronomia",
+              "description": "Terra, Sistema Solar, Leis de Kepler, evolução estelar, galáxias e o universo.",
+              "status": "active",
+              "topics": [
+                {
+                  "id": "cap1",
+                  "cdu": "52",
+                  "title": "Capítulo 1: A Ciência e o Universo — Um Passeio Inicial",
+                  "description": "Escalas de distância em anos-luz, como a luz revela o passado e o Calendário Cósmico. Inclui resumo em 3 pontos e quiz!",
+                  "url": "cdu5/astronomia/cap1.html",
+                  "status": "active"
+                },
+                { "cdu": "523.1", "title": "A Terra", "status": "soon" },
+                { "cdu": "523.71", "title": "Unidades de Medida Astronômica", "status": "soon" },
+                { "cdu": "523.24", "title": "Sistema Terra-Lua", "status": "soon" },
+                { "cdu": "523.25", "title": "Sistema Sol-Terra-Lua", "status": "soon" },
+                { "cdu": "523.3", "title": "Sistema Solar", "status": "soon" },
+                { "cdu": "523.4", "title": "Evolução Estelar", "status": "soon" },
+                { "cdu": "523.5", "title": "Galáxias", "status": "soon" },
+                { "cdu": "523.9", "title": "O Universo", "status": "soon" },
+                { "cdu": "521.17", "title": "Lei das órbitas (1ª Lei)", "status": "soon" },
+                { "cdu": "521.17", "title": "Lei das áreas (2ª Lei)", "status": "soon" },
+                { "cdu": "521.17", "title": "Lei harmônica (3ª Lei)", "status": "soon" }
+              ]
+            },
+            {
+              "id": "cosmologia",
+              "number": 30,
+              "title": "Cosmologia",
+              "description": "Espectroscopia astronômica, Teoria do Big Bang, radiação cósmica de fundo e ondas gravitacionais.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "537.533", "title": "Efeito Fotoelétrico", "status": "soon" },
+                { "cdu": "535.6", "title": "Espectro Eletromagnético", "status": "soon" },
+                { "cdu": "535.6", "title": "Espectros de Emissão e Absorção", "status": "soon" },
+                { "cdu": "523.9", "title": "Teoria do Big Bang", "status": "soon" },
+                { "cdu": "523.9", "title": "Radiação Cósmica de Fundo", "status": "soon" },
+                { "cdu": "530.12", "title": "Lentes Gravitacionais", "status": "soon" },
+                { "cdu": "530.12", "title": "Ondas Gravitacionais", "status": "soon" }
+              ]
+            }
+          ]
+        },
+        {
           "id": "mecanica",
           "title": "Mecânica",
-          "description": "Cinemática, dinâmica, trabalho e energia, impulso, estática, gravitação e hidrostática.",
+          "description": "Grandezas físicas, cinemática em 5 partes, dinâmica, equilíbrio, conservação do momento e da energia e fluidos.",
           "status": "soon",
-          "topics": [
-            { "title": "Cinemática: Grandezas Escalares e Vetoriais, MU, MUV, Queda Livre, Lançamentos (Horizontal e Oblíquo) e Movimento Circular (MCU e MCUV)", "status": "soon" },
-            { "title": "Dinâmica: Leis de Newton, Força de Atrito, Plano Inclinado e Dinâmica do Movimento Circular (Força Centrípeta)", "status": "soon" },
-            { "title": "Trabalho e Energia: Trabalho, Potência, Energia Cinética, Energia Potencial (Gravitacional e Elástica) e Conservação da Energia Mecânica", "status": "soon" },
-            { "title": "Impulso e Quantidade de Movimento: Teorema do Impulso, Conservação da Quantidade de Movimento e Colisões", "status": "soon" },
-            { "title": "Estática: Equilíbrio do Ponto Material, Torque (Momento de uma Força) e Equilíbrio de Corpos Rígidos", "status": "soon" },
-            { "title": "Gravitação Universal: Leis de Kepler e Lei da Gravitação Universal", "status": "soon" },
-            { "title": "Hidrostática: Densidade, Pressão, Teorema de Stevin, Princípio de Pascal e Princípio de Arquimedes (Empuxo)", "status": "soon" }
+          "blocks": [
+            {
+              "id": "grandezas-fisicas",
+              "number": 7,
+              "title": "Grandezas Físicas",
+              "description": "Grandezas escalares, vetoriais e representação de vetores no plano.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "531.2", "title": "Grandezas Físicas", "status": "soon" },
+                { "cdu": "531.21", "title": "Escalares e Vetoriais", "status": "soon" },
+                { "cdu": "531.22", "title": "Vetores no plano", "status": "soon" }
+              ]
+            },
+            {
+              "id": "estudo-dos-movimentos-1",
+              "number": 8,
+              "title": "Estudo dos Movimentos — Parte 1",
+              "description": "Referencial, velocidade, Movimento Retilíneo Uniforme (MRU), gráficos e aplicações.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "531.1", "title": "Movimento, Repouso e Trajetória", "status": "soon" },
+                { "cdu": "531.11", "title": "Velocidade", "status": "soon" },
+                { "cdu": "531.12", "title": "Movimento Retilíneo Uniforme", "status": "soon" },
+                { "cdu": "531.12", "title": "Tabelas e Gráficos do MRU", "status": "soon" },
+                { "cdu": "531.12", "title": "Equações de MRU", "status": "soon" },
+                { "cdu": "531.12", "title": "Função Horária da Posição no MRU", "status": "soon" },
+                { "cdu": "531.12", "title": "Aplicações do Movimento Uniforme", "status": "soon" }
+              ]
+            },
+            {
+              "id": "estudo-dos-movimentos-2",
+              "number": 9,
+              "title": "Estudo dos Movimentos — Parte 2",
+              "description": "Aceleração e Movimento Retilíneo Uniformemente Variado (MRUV).",
+              "status": "soon",
+              "topics": [
+                { "cdu": "531.11", "title": "Aceleração", "status": "soon" },
+                { "cdu": "531.13", "title": "Movimento Retilíneo Variado", "status": "soon" },
+                { "cdu": "531.13", "title": "Tabelas e Gráficos do MRUV", "status": "soon" },
+                { "cdu": "531.13", "title": "Equações de MRUV", "status": "soon" },
+                { "cdu": "531.13", "title": "Função Horária da Posição no MRUV", "status": "soon" }
+              ]
+            },
+            {
+              "id": "estudo-dos-movimentos-3",
+              "number": 10,
+              "title": "Estudo dos Movimentos — Parte 3",
+              "description": "Queda livre, Equação de Torricelli, Galileu e lançamento oblíquo.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "531.14", "title": "Queda Livre", "status": "soon" },
+                { "cdu": "531.14", "title": "Equação de Torricelli", "status": "soon" },
+                { "cdu": "531.14", "title": "Galileu e a Queda dos Corpos", "status": "soon" },
+                { "cdu": "531.15", "title": "Lançamento Oblíquo", "status": "soon" }
+              ]
+            },
+            {
+              "id": "estudo-dos-movimentos-4",
+              "number": 11,
+              "title": "Estudo dos Movimentos — Parte 4",
+              "description": "Movimento Circular Uniforme (MCU) e Movimento Circular Variado (MCUV).",
+              "status": "soon",
+              "topics": [
+                { "cdu": "531.112", "title": "Frequência e Período", "status": "soon" },
+                { "cdu": "531.113", "title": "Velocidade (tangencial e angular)", "status": "soon" },
+                { "cdu": "531.114", "title": "Aceleração centrípeta", "status": "soon" },
+                { "cdu": "531.11", "title": "Movimento Circular Uniforme", "status": "soon" },
+                { "cdu": "531.115", "title": "Movimento Circular Variado", "status": "soon" },
+                { "cdu": "531.115", "title": "Tabelas e Gráficos de Movimento", "status": "soon" },
+                { "cdu": "531.115", "title": "Equações de Movimento", "status": "soon" },
+                { "cdu": "531.115", "title": "Função Horária da Posição", "status": "soon" },
+                { "cdu": "531.115", "title": "Aplicações do Movimento Circular Variado", "status": "soon" }
+              ]
+            },
+            {
+              "id": "estudo-dos-movimentos-5",
+              "number": 12,
+              "title": "Estudo dos Movimentos — Parte 5",
+              "description": "Movimento Harmônico Simples (MHS), oscilador massa-mola e pêndulo simples.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "531.18", "title": "Amplitude, Período e Frequência", "status": "soon" },
+                { "cdu": "531.18", "title": "Posição e Velocidade", "status": "soon" },
+                { "cdu": "531.18", "title": "Aceleração", "status": "soon" },
+                { "cdu": "531.18", "title": "Tabelas e Gráficos de Movimento", "status": "soon" },
+                { "cdu": "531.18", "title": "Movimento Harmônico Amortecido (conceito qualitativo)", "status": "soon" },
+                { "cdu": "531.181", "title": "Oscilador Massa-Mola", "status": "soon" },
+                { "cdu": "531.181", "title": "Pêndulo Simples", "status": "soon" }
+              ]
+            },
+            {
+              "id": "dinamica-dos-corpos",
+              "number": 13,
+              "title": "Dinâmica dos Corpos",
+              "description": "Leis de Newton, forças fundamentais da mecânica, gravitação e sistemas de corpos.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "531.31", "title": "Inércia (1ª Lei)", "status": "soon" },
+                { "cdu": "531.32", "title": "Princípio Fundamental da Dinâmica (2ª Lei)", "status": "soon" },
+                { "cdu": "531.33", "title": "Ação e Reação (3ª Lei)", "status": "soon" },
+                { "cdu": "531.38", "title": "Força Peso", "status": "soon" },
+                { "cdu": "531.38", "title": "Força Normal", "status": "soon" },
+                { "cdu": "531.38", "title": "Força de Tensão", "status": "soon" },
+                { "cdu": "531.38", "title": "Força Elástica", "status": "soon" },
+                { "cdu": "531.38", "title": "Força de Atrito", "status": "soon" },
+                { "cdu": "531.38", "title": "Força de Resistência do Ar", "status": "soon" },
+                { "cdu": "531.38", "title": "Força Centrípeta", "status": "soon" },
+                { "cdu": "531.38", "title": "Força Gravitacional", "status": "soon" },
+                { "cdu": "531.51", "title": "Campo Gravitacional", "status": "soon" },
+                { "cdu": "531.36", "title": "Elevadores", "status": "soon" },
+                { "cdu": "531.36", "title": "Polias", "status": "soon" },
+                { "cdu": "531.36", "title": "Plano Inclinado", "status": "soon" },
+                { "cdu": "531.36", "title": "Sistema de Corpos Acelerados", "status": "soon" }
+              ]
+            },
+            {
+              "id": "equilibrio",
+              "number": 14,
+              "title": "Equilíbrio",
+              "description": "Estática do ponto material e do corpo rígido, centro de massa e torque.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "531.4", "title": "Estática de um Ponto Material", "status": "soon" },
+                { "cdu": "531.4", "title": "Estática de um Corpo Rígido", "status": "soon" },
+                { "cdu": "531.41", "title": "Centro de Massa", "status": "soon" },
+                { "cdu": "531.42", "title": "Momento de uma Força", "status": "soon" }
+              ]
+            },
+            {
+              "id": "conservacao-do-momento",
+              "number": 15,
+              "title": "Conservação do Momento",
+              "description": "Impulso, momento linear e angular, conservação e colisões.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "531.61", "title": "Impulso e Momento Linear", "status": "soon" },
+                { "cdu": "531.61", "title": "Força e Impulso", "status": "soon" },
+                { "cdu": "531.61", "title": "Momento Angular", "status": "soon" },
+                { "cdu": "531.61", "title": "Conservação do Momento", "status": "soon" },
+                { "cdu": "531.66", "title": "Colisões Elásticas", "status": "soon" },
+                { "cdu": "531.66", "title": "Colisões Inelásticas", "status": "soon" }
+              ]
+            },
+            {
+              "id": "conservacao-da-energia",
+              "number": 16,
+              "title": "Conservação da Energia",
+              "description": "Trabalho, energia cinética e potencial, potência, rendimento e conservação.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "531.6", "title": "Trabalho de uma força constante", "status": "soon" },
+                { "cdu": "531.6", "title": "Trabalho de uma força variável", "status": "soon" },
+                { "cdu": "531.62", "title": "Energia Potencial Gravitacional", "status": "soon" },
+                { "cdu": "531.62", "title": "Energia Potencial Elástica", "status": "soon" },
+                { "cdu": "531.62", "title": "Energia Cinética", "status": "soon" },
+                { "cdu": "531.62", "title": "Trabalho e Energia Cinética", "status": "soon" },
+                { "cdu": "531.62", "title": "Trabalho e Energia", "status": "soon" },
+                { "cdu": "531.65", "title": "Potência e Rendimento", "status": "soon" },
+                { "cdu": "531.62", "title": "Energia Mecânica", "status": "soon" },
+                { "cdu": "531.64", "title": "Conservação da Energia Mecânica", "status": "soon" }
+              ]
+            },
+            {
+              "id": "fluidos",
+              "number": 17,
+              "title": "Fluidos",
+              "description": "Pressão, densidade, Stevin, Pascal, vasos comunicantes e empuxo.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "532.5", "title": "Pressão", "status": "soon" },
+                { "cdu": "532.5", "title": "Teorema de Stevin", "status": "soon" },
+                { "cdu": "532.5", "title": "Princípio de Pascal", "status": "soon" },
+                { "cdu": "532.5", "title": "Vasos Comunicantes", "status": "soon" },
+                { "cdu": "532.5", "title": "Teorema do Empuxo", "status": "soon" },
+                { "cdu": "532.7", "title": "Densidade", "status": "soon" }
+              ]
+            }
           ]
         },
         {
           "id": "termologia",
-          "title": "Termologia",
-          "description": "Termometria, dilatação, calorimetria, gases ideais e termodinâmica.",
+          "title": "Termologia e Termodinâmica",
+          "description": "Temperatura, calorimetria, dilatação térmica, gases ideais e leis da termodinâmica.",
           "status": "soon",
-          "topics": [
-            { "title": "Termometria e Escalas Termométricas", "status": "soon" },
-            { "title": "Dilatação Térmica (Linear, Superficial e Volumétrica)", "status": "soon" },
-            { "title": "Calorimetria (Calor Sensível, Calor Latente e Trocas de Calor)", "status": "soon" },
-            { "title": "Propagação de Calor (Condução, Convecção e Irradiação)", "status": "soon" },
-            { "title": "Estudo dos Gases Ideais", "status": "soon" },
-            { "title": "Termodinâmica (1ª e 2ª Leis, Máquinas Térmicas e Ciclo de Carnot)", "status": "soon" }
-          ]
-        },
-        {
-          "id": "optica-geometrica",
-          "title": "Óptica Geométrica",
-          "description": "Reflexão, refração, espelhos, lentes e óptica da visão.",
-          "status": "soon",
-          "topics": [
-            { "title": "Princípios da Óptica Geométrica e Sombra/Penumbra", "status": "soon" },
-            { "title": "Reflexão da Luz e Espelhos Planos", "status": "soon" },
-            { "title": "Espelhos Esféricos (Côncavos e Convexos)", "status": "soon" },
-            { "title": "Refração da Luz, Lei de Snell e Reflexão Total", "status": "soon" },
-            { "title": "Lentes Esféricas e Óptica da Visão", "status": "soon" }
+          "blocks": [
+            {
+              "id": "termologia-bloco",
+              "number": 18,
+              "title": "Termologia",
+              "description": "Calor, temperatura, escalas termométricas, calor sensível, latente e mudanças de fase.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "536.5", "title": "Calor, Temperatura e Equilíbrio Térmico", "status": "soon" },
+                { "cdu": "536.51", "title": "Escalas Termométricas", "status": "soon" },
+                { "cdu": "536.51", "title": "Conversão de Escalas", "status": "soon" },
+                { "cdu": "536.2", "title": "Trocas de Calor", "status": "soon" },
+                { "cdu": "536.2", "title": "Calor Sensível", "status": "soon" },
+                { "cdu": "536.4", "title": "Calor Latente", "status": "soon" },
+                { "cdu": "536.4", "title": "Fases da Matéria", "status": "soon" },
+                { "cdu": "536.4", "title": "Mudança de Fase", "status": "soon" }
+              ]
+            },
+            {
+              "id": "calorimetria",
+              "number": 19,
+              "title": "Calorimetria",
+              "description": "Processos de propagação do calor (condução, convecção, irradiação) e calorímetro.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "536.21", "title": "Condução", "status": "soon" },
+                { "cdu": "536.21", "title": "Convecção", "status": "soon" },
+                { "cdu": "536.21", "title": "Irradiação", "status": "soon" },
+                { "cdu": "536.21", "title": "Calorímetro", "status": "soon" }
+              ]
+            },
+            {
+              "id": "dilatacao-termica",
+              "number": 20,
+              "title": "Dilatação Térmica",
+              "description": "Dilatação linear, superficial, volumétrica e dos líquidos.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "536.41", "title": "Dilatação Linear", "status": "soon" },
+                { "cdu": "536.3", "title": "Dilatação Superficial", "status": "soon" },
+                { "cdu": "536.3", "title": "Dilatação Volumétrica", "status": "soon" },
+                { "cdu": "536.3", "title": "Dilatação dos Líquidos", "status": "soon" }
+              ]
+            },
+            {
+              "id": "estudo-dos-gases",
+              "number": 21,
+              "title": "Estudo dos Gases",
+              "description": "Gás ideal, Equação de Clapeyron, teoria cinética e transformações gasosas.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "533.5", "title": "Gás Ideal e Eq. de Clapeyron", "status": "soon" },
+                { "cdu": "533.5", "title": "Teoria Cinética dos Gases", "status": "soon" },
+                { "cdu": "533.6", "title": "Transformação Isobárica", "status": "soon" },
+                { "cdu": "533.6", "title": "Transformação Isométrica", "status": "soon" },
+                { "cdu": "533.6", "title": "Transformação Isotérmica", "status": "soon" },
+                { "cdu": "533.6", "title": "Lei Geral dos Gases", "status": "soon" }
+              ]
+            },
+            {
+              "id": "termodinamica",
+              "number": 22,
+              "title": "Termodinâmica",
+              "description": "1ª e 2ª Leis da Termodinâmica, entropia, motores térmicos, refrigeradores e rendimento.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "536.7", "title": "Trabalho de um gás", "status": "soon" },
+                { "cdu": "536.7", "title": "Energia interna", "status": "soon" },
+                { "cdu": "536.7", "title": "Primeira Lei da Termodinâmica", "status": "soon" },
+                { "cdu": "536.7", "title": "Transformações Gasosas (Adiabática)", "status": "soon" },
+                { "cdu": "536.7", "title": "Segunda Lei da Termodinâmica", "status": "soon" },
+                { "cdu": "621.43", "title": "Motores de Combustão", "status": "soon" },
+                { "cdu": "621.56", "title": "Refrigeradores", "status": "soon" },
+                { "cdu": "536.72", "title": "Entropia", "status": "soon" },
+                { "cdu": "621.43", "title": "Ciclos Termodinâmicos", "status": "soon" },
+                { "cdu": "621.43", "title": "Potência e Rendimento", "status": "soon" }
+              ]
+            }
           ]
         },
         {
           "id": "ondulatoria",
-          "title": "Ondulatória",
-          "description": "MHS, classificação de ondas, fenômenos ondulatórios e acústica.",
+          "title": "Ondulatória e Acústica",
+          "description": "Ondas unidimensionais e bidimensionais, fenômenos ondulatórios, acústica e Efeito Doppler.",
           "status": "soon",
-          "topics": [
-            { "title": "Movimento Harmônico Simples (MHS)", "status": "soon" },
-            { "title": "Conceitos e Classificação de Ondas (Equação Fundamental)", "status": "soon" },
-            { "title": "Fenômenos Ondulatórios (Reflexão, Refração, Difração, Interferência, Polarização e Ressonância)", "status": "soon" },
-            { "title": "Acústica (Som, Qualidades Fisiológicas e Efeito Doppler)", "status": "soon" }
+          "blocks": [
+            {
+              "id": "ondulatoria-bloco",
+              "number": 23,
+              "title": "Ondulatória",
+              "description": "Classificação de ondas e fenômenos em 1D e 2D (reflexão, refração e difração).",
+              "status": "soon",
+              "topics": [
+                { "cdu": "534", "title": "Tipos de Onda", "status": "soon" },
+                { "cdu": "534", "title": "Onda unidimensional", "status": "soon" },
+                { "cdu": "534.2", "title": "Fenômenos (1D): Reflexão, Refração", "status": "soon" },
+                { "cdu": "534", "title": "Onda bidimensional", "status": "soon" },
+                { "cdu": "534.2", "title": "Fenômenos (2D): Reflexão, Refração", "status": "soon" },
+                { "cdu": "534.2", "title": "Fenômenos (2D): Difração", "status": "soon" }
+              ]
+            },
+            {
+              "id": "acustica",
+              "number": 24,
+              "title": "Acústica",
+              "description": "Som, cordas vibrantes, tubos sonoros, instrumentos musicais, Efeito Doppler e ouvido humano.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "534.8", "title": "Conceitos básicos", "status": "soon" },
+                { "cdu": "534.8", "title": "Cordas vibrantes", "status": "soon" },
+                { "cdu": "534.8", "title": "Tubos", "status": "soon" },
+                { "cdu": "534.8", "title": "Instrumentos de corda", "status": "soon" },
+                { "cdu": "534.8", "title": "Instrumentos de sopro", "status": "soon" },
+                { "cdu": "534.85", "title": "Efeito Doppler", "status": "soon" },
+                { "cdu": "612.84", "title": "O ouvido humano", "status": "soon" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "optica-geometrica",
+          "title": "Óptica",
+          "description": "Propagação da luz, reflexão, espelhos, refração, lentes, instrumentos ópticos, olho humano e dispersão.",
+          "status": "soon",
+          "blocks": [
+            {
+              "id": "optica-bloco",
+              "number": 25,
+              "title": "Óptica",
+              "description": "Óptica geométrica, instrumentos ópticos, visão humana e espectro visível.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "535.1", "title": "Propagação da Luz", "status": "soon" },
+                { "cdu": "535.2", "title": "Fenômenos: Sombra, Penumbra", "status": "soon" },
+                { "cdu": "535.3", "title": "Reflexão da luz", "status": "soon" },
+                { "cdu": "535.3", "title": "Leis da reflexão", "status": "soon" },
+                { "cdu": "535.4", "title": "Espelhos planos", "status": "soon" },
+                { "cdu": "535.4", "title": "Imagens em espelhos planos", "status": "soon" },
+                { "cdu": "535.4", "title": "Espelhos esféricos", "status": "soon" },
+                { "cdu": "535.4", "title": "Imagens em espelhos esféricos", "status": "soon" },
+                { "cdu": "535.4", "title": "Equação de Gauss", "status": "soon" },
+                { "cdu": "535.4", "title": "Aumento Linear", "status": "soon" },
+                { "cdu": "535.4", "title": "Refração da luz", "status": "soon" },
+                { "cdu": "535.4", "title": "Reflexão total", "status": "soon" },
+                { "cdu": "535.4", "title": "Lentes esféricas", "status": "soon" },
+                { "cdu": "535.4", "title": "Imagens em lentes esféricas", "status": "soon" },
+                { "cdu": "535.8", "title": "Instrumentos ópticos", "status": "soon" },
+                { "cdu": "612.84", "title": "O olho humano", "status": "soon" },
+                { "cdu": "535.6", "title": "Dispersão da luz", "status": "soon" },
+                { "cdu": "535.6", "title": "Espectro Visível", "status": "soon" }
+              ]
+            }
           ]
         },
         {
           "id": "eletromagnetismo",
           "title": "Eletromagnetismo",
-          "description": "Eletrostática, eletrodinâmica e magnetismo.",
+          "description": "Eletrostática, eletrodinâmica, circuitos elétricos, magnetismo e indução eletromagnética.",
           "status": "soon",
-          "topics": [
-            { "title": "Eletrostática: Carga Elétrica, Eletrização, Lei de Coulomb, Campo Elétrico, Potencial Elétrico e Capacitores", "status": "soon" },
-            { "title": "Eletrodinâmica: Corrente Elétrica, Leis de Ohm, Associação de Resistores, Potência Elétrica, Circuitos Simples, Geradores, Receptores e Medidores Elétricos", "status": "soon" },
-            { "title": "Magnetismo: Ímãs, Campo Magnético, Força Magnética (sobre cargas e fios) e Indução Eletromagnética (Leis de Faraday e Lenz)", "status": "soon" }
+          "blocks": [
+            {
+              "id": "eletrostatica",
+              "number": 26,
+              "title": "Eletrostática",
+              "description": "Carga elétrica, eletrização, Lei de Coulomb, campo, potencial e capacitores.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "537.1", "title": "Carga Elétrica", "status": "soon" },
+                { "cdu": "537.1", "title": "Condutores e Isolantes", "status": "soon" },
+                { "cdu": "537.1", "title": "Eletrização", "status": "soon" },
+                { "cdu": "537.2", "title": "Lei de Coulomb", "status": "soon" },
+                { "cdu": "537.2", "title": "Campo Elétrico", "status": "soon" },
+                { "cdu": "537.3", "title": "Potencial Elétrico", "status": "soon" },
+                { "cdu": "537.322", "title": "Capacitores", "status": "soon" }
+              ]
+            },
+            {
+              "id": "eletrodinamica",
+              "number": 27,
+              "title": "Eletrodinâmica",
+              "description": "Corrente elétrica, Leis de Ohm, associação de resistores, medidas e circuitos.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "537.5", "title": "Corrente Elétrica", "status": "soon" },
+                { "cdu": "537.5", "title": "Pilhas Secas", "status": "soon" },
+                { "cdu": "537.51", "title": "Resistência Elétrica (1ª Lei de Ohm)", "status": "soon" },
+                { "cdu": "537.52", "title": "Resistividade (2ª Lei de Ohm)", "status": "soon" },
+                { "cdu": "537.56", "title": "Potência Elétrica", "status": "soon" },
+                { "cdu": "537.8", "title": "Resistores em série", "status": "soon" },
+                { "cdu": "537.8", "title": "Resistores em paralelo", "status": "soon" },
+                { "cdu": "537.8", "title": "Instrumentação (medidas elétricas)", "status": "soon" },
+                { "cdu": "537.8", "title": "Circuito Elétrico Simples", "status": "soon" },
+                { "cdu": "621.31", "title": "Geradores elétricos", "status": "soon" },
+                { "cdu": "621.31", "title": "Receptores elétricos", "status": "soon" }
+              ]
+            },
+            {
+              "id": "eletromagnetismo-bloco",
+              "number": 28,
+              "title": "Eletromagnetismo",
+              "description": "Ímãs, campos magnéticos, força magnética, Leis de Faraday e Lenz, transformadores e corrente alternada.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "537.62", "title": "Ímãs e Campo Magnético", "status": "soon" },
+                { "cdu": "537.6", "title": "Campo magnético em fios", "status": "soon" },
+                { "cdu": "537.6", "title": "Espiras e Solenóides", "status": "soon" },
+                { "cdu": "537.62", "title": "Força Magnética", "status": "soon" },
+                { "cdu": "537.63", "title": "Corrente Induzida", "status": "soon" },
+                { "cdu": "537.63", "title": "Força eletromotriz induzida", "status": "soon" },
+                { "cdu": "537.63", "title": "Lei de Faraday", "status": "soon" },
+                { "cdu": "537.63", "title": "Lei de Lenz", "status": "soon" },
+                { "cdu": "621.313", "title": "Indutores", "status": "soon" },
+                { "cdu": "621.313", "title": "Transformadores", "status": "soon" },
+                { "cdu": "621.313", "title": "Corrente Alternada", "status": "soon" },
+                { "cdu": "621.313", "title": "Circuito RLC", "status": "soon" }
+              ]
+            }
           ]
         },
         {
           "id": "fisica-moderna",
-          "title": "Física Moderna (Básica)",
-          "description": "Relatividade restrita, efeito fotoelétrico e física nuclear.",
+          "title": "Física Moderna e Relatividade",
+          "description": "Teoria da relatividade, modelos atômicos, física quântica, nanotecnologia e radioatividade.",
           "status": "soon",
-          "topics": [
-            { "title": "Relatividade Restrita (Noções)", "status": "soon" },
-            { "title": "Efeito Fotoelétrico e Dualidade Onda-Partícula", "status": "soon" },
-            { "title": "Física Nuclear (Radioatividade, Fissão e Fusão Nuclear)", "status": "soon" }
+          "blocks": [
+            {
+              "id": "teoria-da-relatividade",
+              "number": 6,
+              "title": "Teoria da Relatividade",
+              "description": "Postulados da relatividade, contração do espaço e dilatação do tempo.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "530.12", "title": "Introdução à Relatividade", "status": "soon" },
+                { "cdu": "530.12", "title": "Contração do Espaço", "status": "soon" },
+                { "cdu": "530.12", "title": "Dilatação do Tempo", "status": "soon" }
+              ]
+            },
+            {
+              "id": "fisica-moderna-bloco",
+              "number": 29,
+              "title": "Física Moderna",
+              "description": "Modelos atômicos, partículas elementares, dualidade onda-partícula, nanotecnologia, radioatividade e efeito fotoelétrico.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "539.1", "title": "Modelos Atômicos", "status": "soon" },
+                { "cdu": "539.12", "title": "Partículas Elementares", "status": "soon" },
+                { "cdu": "539.1", "title": "O Átomo de Bohr", "status": "soon" },
+                { "cdu": "537.533", "title": "Espectro de Emissão", "status": "soon" },
+                { "cdu": "530.145", "title": "Dualidade onda-partícula", "status": "soon" },
+                { "cdu": "620.5", "title": "Nanotecnologia", "status": "soon" },
+                { "cdu": "539.16", "title": "Radioatividade", "status": "soon" },
+                { "cdu": "537.533", "title": "Efeito Fotoelétrico", "status": "soon" }
+              ]
+            }
           ]
         },
         {
-          "id": "astronomia-e-astrofisica",
-          "title": "Astronomia e Astrofísica",
-          "description": "Astronomia de posição, Sistema Solar, astrofísica estelar, cosmologia e exploração espacial.",
-          "status": "active",
-          "topics": [
+          "id": "energia-tecnologia-e-sociedade",
+          "title": "Energia, Tecnologia e Sociedade",
+          "description": "Fontes renováveis e não renováveis, matriz energética, geração elétrica, impactos ambientais e eficiência energética.",
+          "status": "soon",
+          "blocks": [
             {
-              "id": "cap1",
-              "title": "Capítulo 1: A Ciência e o Universo — Um Passeio Inicial",
-              "description": "Escalas de distância em anos-luz, como a luz revela o passado e o Calendário Cósmico. Inclui resumo em 3 pontos e quiz!",
-              "url": "cdu5/astronomia/cap1.html",
-              "status": "active"
-            },
-            { "title": "Astronomia de Posição (Esfera Celeste, Coordenadas, Fases da Lua, Eclipses e Estações do Ano)", "status": "soon" },
-            { "title": "Sistema Solar (Formação, Planetas, Satélites Naturais, Asteroides, Cometas e Planetas Anões)", "status": "soon" },
-            { "title": "Astrofísica Estelar (Propriedades das Estrelas, Espectroscopia, Diagrama H-R e Evolução Estelar)", "status": "soon" },
-            { "title": "Galáxias e Cosmologia (Via Láctea, Tipos de Galáxias, Expansão do Universo, Big Bang e Matéria Escura)", "status": "soon" },
-            { "title": "Astronáutica e Exploração Espacial (Órbitas, Foguetes, Satélites e Telescópios)", "status": "soon" }
+              "id": "recursos-e-transformacoes-de-energia",
+              "number": 31,
+              "title": "Recursos e Transformações de Energia",
+              "description": "Fontes de energia, usinas geradoras, impactos ambientais e eficiência energética.",
+              "status": "soon",
+              "topics": [
+                { "cdu": "620.9", "title": "Fontes Renováveis vs. Não Renováveis", "status": "soon" },
+                { "cdu": "621.311.21", "title": "Energia Hidrelétrica", "status": "soon" },
+                { "cdu": "621.311.24", "title": "Energia Eólica", "status": "soon" },
+                { "cdu": "621.383 / 621.47", "title": "Energia Solar Fotovoltaica e Térmica", "status": "soon" },
+                { "cdu": "621.311.22", "title": "Termelétricas e Combustíveis Fósseis (Carvão, Petróleo e Gás Natural)", "status": "soon" },
+                { "cdu": "621.311.25", "title": "Energia Nuclear (Usinas de Fissão)", "status": "soon" },
+                { "cdu": "620.92", "title": "Energia de Biomassa", "status": "soon" },
+                { "cdu": "620.91", "title": "Energias Oceânicas (Maremotriz e Ondomotriz) e Geotérmica", "status": "soon" },
+                { "cdu": "333.79", "title": "Impactos Ambientais, Rendimento e Eficiência Energética", "status": "soon" }
+              ]
+            }
           ]
         }
       ]

@@ -438,6 +438,42 @@ input {
   border: 1px solid var(--border);
 }
 
+.cdu-badges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cdu-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: var(--electric-light);
+  color: var(--electric-hover);
+  border: 1px solid #BAE6FD;
+  white-space: nowrap;
+}
+
+.cdu-meta-line {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+}
+
+.result-path {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--electric-hover);
+}
+
 .cdu-title {
   margin: 0;
   font-size: 1rem;

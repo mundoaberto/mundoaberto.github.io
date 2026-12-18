@@ -98,6 +98,7 @@
       const params = new URLSearchParams(window.location.search);
       const disciplineId = params.get('d');
       const frenteId = params.get('f');
+      const blockId = params.get('b');
 
       const breadcrumbNav = document.getElementById('breadcrumbNav');
       const headerSubtitle = document.getElementById('headerSubtitle');
@@ -107,6 +108,46 @@
       const sectionTitleText = document.getElementById('sectionTitleText');
       const sectionCaption = document.getElementById('sectionCaption');
       const contentGrid = document.getElementById('contentGrid');
+
+      function escapeHtml(value) {
+        return String(value || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderTopicCard(topic) {
+        if (topic.status === 'active' && topic.url) {
+          return (
+            '<a href="' + escapeHtml(topic.url) + '" class="cdu-card cdu-card--active" style="text-decoration:none;">' +
+              '<div class="cdu-head"><span class="cdu-status cdu-status--active">Disponível</span></div>' +
+              '<h3 class="cdu-title">' + escapeHtml(topic.title) + '</h3>' +
+              (topic.description ? '<p class="cdu-sub">' + escapeHtml(topic.description) + '</p>' : '') +
+              '<span class="featured-cta" style="margin-top:8px;">Estudar agora &rarr;</span>' +
+            '</a>'
+          );
+        }
+
+        return (
+          '<article class="cdu-card cdu-card--soon">' +
+            '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em breve</span></div>' +
+            '<h3 class="cdu-title">' + escapeHtml(topic.title) + '</h3>' +
+            (topic.description ? '<p class="cdu-sub">' + escapeHtml(topic.description) + '</p>' : '') +
+          '</article>'
+        );
+      }
+
+      function countFrenteTotals(frente) {
+        if (Array.isArray(frente.blocks)) {
+          const blockCount = frente.blocks.length;
+          const topicCount = frente.blocks.reduce((sum, b) => sum + (b.topics ? b.topics.length : 0), 0);
+          return blockCount + ' bloco(s) • ' + topicCount + ' tópico(s)';
+        }
+        const topicCount = frente.topics ? frente.topics.length : 0;
+        return topicCount ? topicCount + ' tópico(s)' : 'Em preparação';
+      }
 
       try {
         const res = await fetch('data/curriculum.json');
@@ -122,7 +163,55 @@
           return;
         }
 
-        // Nível 3: Frente específica (ex: Física > Astronomia e Astrofísica)
+        // Nível 4: Bloco específico dentro de uma Frente (ex: Física > Mecânica > Bloco 8)
+        if (frenteId && blockId) {
+          const frente = (discipline.frentes || []).find((f) => f.id === frenteId);
+          const block = frente && (frente.blocks || []).find((b) => b.id === blockId);
+
+          if (!frente || !block) {
+            window.location.href = 'disciplina.html?d=' + encodeURIComponent(discipline.id) + (frente ? '&f=' + encodeURIComponent(frente.id) : '');
+            return;
+          }
+
+          const blockLabel = (block.number ? block.number + '. ' : '') + block.title;
+          document.title = blockLabel + ' — ' + discipline.title + ' | Mundo Aberto';
+          headerSubtitle.textContent = discipline.title + ' • ' + blockLabel;
+
+          breadcrumbNav.innerHTML =
+            '<a href="index.html">Início</a>' +
+            '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+            '<a href="disciplina.html?d=' + encodeURIComponent(discipline.id) + '">' + escapeHtml(discipline.title) + '</a>' +
+            '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+            '<a href="disciplina.html?d=' + encodeURIComponent(discipline.id) + '&f=' + encodeURIComponent(frente.id) + '">' + escapeHtml(frente.title) + '</a>' +
+            '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
+            '<span aria-current="page">' + escapeHtml(blockLabel) + '</span>';
+
+          heroKicker.textContent = discipline.title + ' • ' + frente.title + (block.number ? ' • Bloco ' + block.number : '');
+          heroTitle.textContent = block.title;
+          heroDesc.textContent = block.description || '';
+          sectionTitleText.textContent = 'Tópicos';
+
+          const topics = block.topics || [];
+          const activeCount = topics.filter((t) => t.status === 'active').length;
+          sectionCaption.textContent = topics.length
+            ? topics.length + ' tópico(s)' + (activeCount ? ' (' + activeCount + ' disponível)' : '')
+            : 'Em preparação';
+
+          if (topics.length === 0) {
+            contentGrid.innerHTML =
+              '<article class="cdu-card cdu-card--soon">' +
+                '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em breve</span></div>' +
+                '<h3 class="cdu-title">Conteúdo em preparação</h3>' +
+                '<p class="cdu-sub">Os tópicos de ' + escapeHtml(block.title) + ' estão sendo organizados e serão publicados em breve.</p>' +
+              '</article>';
+            return;
+          }
+
+          contentGrid.innerHTML = topics.map(renderTopicCard).join('');
+          return;
+        }
+
+        // Nível 3: Frente específica (lista Blocos ou Tópicos)
         if (frenteId) {
           const frente = (discipline.frentes || []).find((f) => f.id === frenteId);
           if (!frente) {
@@ -136,45 +225,60 @@
           breadcrumbNav.innerHTML =
             '<a href="index.html">Início</a>' +
             '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
-            '<a href="disciplina.html?d=' + encodeURIComponent(discipline.id) + '">' + discipline.title + '</a>' +
+            '<a href="disciplina.html?d=' + encodeURIComponent(discipline.id) + '">' + escapeHtml(discipline.title) + '</a>' +
             '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
-            '<span aria-current="page">' + frente.title + '</span>';
+            '<span aria-current="page">' + escapeHtml(frente.title) + '</span>';
 
           heroKicker.textContent = discipline.title;
           heroTitle.textContent = frente.title;
           heroDesc.textContent = frente.description;
+
+          // Se a frente possui Blocos (ex: Física)
+          if (Array.isArray(frente.blocks) && frente.blocks.length > 0) {
+            sectionTitleText.textContent = 'Blocos de Conteúdo';
+            sectionCaption.textContent = frente.blocks.length + ' bloco(s)';
+
+            contentGrid.innerHTML = frente.blocks.map((block, idx) => {
+              const isActive = block.status === 'active';
+              const href = 'disciplina.html?d=' + encodeURIComponent(discipline.id) + '&f=' + encodeURIComponent(frente.id) + '&b=' + encodeURIComponent(block.id);
+              const blockNum = block.number || (idx + 1);
+              const topicCount = block.topics ? block.topics.length : 0;
+              const statusBadge = isActive
+                ? '<span class="cdu-status cdu-status--active">Ativo</span>'
+                : '<span class="cdu-status cdu-status--soon">Em breve</span>';
+
+              return (
+                '<a href="' + href + '" class="cdu-card ' + (isActive ? 'cdu-card--active' : 'cdu-card--soon') + '" style="text-decoration:none;">' +
+                  '<div class="cdu-head">' +
+                    '<span class="cdu-code" aria-hidden="true" style="width:42px;height:42px;font-size:0.9rem;">' + escapeHtml(blockNum) + '</span>' +
+                    '<div class="cdu-badges">' +
+                      '<span class="cdu-pill">' + topicCount + ' tópicos</span>' +
+                      statusBadge +
+                    '</div>' +
+                  '</div>' +
+                  '<h3 class="cdu-title">' + escapeHtml(block.title) + '</h3>' +
+                  '<p class="cdu-sub">' + escapeHtml(block.description || '') + '</p>' +
+                '</a>'
+              );
+            }).join('');
+            return;
+          }
+
+          // Padrão antigo: frente com tópicos diretos
           sectionTitleText.textContent = 'Tópicos';
-          sectionCaption.textContent = (frente.topics && frente.topics.length) ? frente.topics.length + ' disponível(is)' : 'Em preparação';
+          sectionCaption.textContent = (frente.topics && frente.topics.length) ? frente.topics.length + ' tópico(s)' : 'Em preparação';
 
           if (!frente.topics || frente.topics.length === 0) {
             contentGrid.innerHTML =
               '<article class="cdu-card cdu-card--soon">' +
                 '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em breve</span></div>' +
                 '<h3 class="cdu-title">Conteúdo em preparação</h3>' +
-                '<p class="cdu-sub">Os tópicos de ' + frente.title + ' estão sendo organizados e serão publicados em breve.</p>' +
+                '<p class="cdu-sub">Os tópicos de ' + escapeHtml(frente.title) + ' estão sendo organizados e serão publicados em breve.</p>' +
               '</article>';
             return;
           }
 
-          contentGrid.innerHTML = frente.topics.map((topic) => {
-            if (topic.status === 'active' && topic.url) {
-              return (
-                '<a href="' + topic.url + '" class="cdu-card cdu-card--active" style="text-decoration:none;">' +
-                  '<div class="cdu-head"><span class="cdu-status cdu-status--active">Disponível</span></div>' +
-                  '<h3 class="cdu-title">' + topic.title + '</h3>' +
-                  '<p class="cdu-sub">' + topic.description + '</p>' +
-                  '<span class="featured-cta" style="margin-top:8px;">Estudar agora &rarr;</span>' +
-                '</a>'
-              );
-            }
-            return (
-              '<article class="cdu-card cdu-card--soon">' +
-                '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em breve</span></div>' +
-                '<h3 class="cdu-title">' + topic.title + '</h3>' +
-                '<p class="cdu-sub">' + (topic.description || '') + '</p>' +
-              '</article>'
-            );
-          }).join('');
+          contentGrid.innerHTML = frente.topics.map(renderTopicCard).join('');
           return;
         }
 
@@ -185,7 +289,7 @@
         breadcrumbNav.innerHTML =
           '<a href="index.html">Início</a>' +
           '<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>' +
-          '<span aria-current="page">' + discipline.title + '</span>';
+          '<span aria-current="page">' + escapeHtml(discipline.title) + '</span>';
 
         heroKicker.textContent = 'Disciplina';
         heroTitle.textContent = discipline.title;
@@ -200,7 +304,7 @@
             '<article class="cdu-card cdu-card--soon">' +
               '<div class="cdu-head"><span class="cdu-status cdu-status--soon">Em breve</span></div>' +
               '<h3 class="cdu-title">Frentes em preparação</h3>' +
-              '<p class="cdu-sub">A estrutura de ' + discipline.title + ' será publicada nas próximas etapas do projeto.</p>' +
+              '<p class="cdu-sub">A estrutura de ' + escapeHtml(discipline.title) + ' será publicada nas próximas etapas do projeto.</p>' +
             '</article>';
           return;
         }
@@ -218,8 +322,9 @@
                 '<span class="cdu-code" aria-hidden="true" style="width:42px;height:42px;font-size:0.9rem;">' + (idx + 1) + '</span>' +
                 statusBadge +
               '</div>' +
-              '<h3 class="cdu-title">' + frente.title + '</h3>' +
-              '<p class="cdu-sub">' + frente.description + '</p>' +
+              '<h3 class="cdu-title">' + escapeHtml(frente.title) + '</h3>' +
+              '<p class="cdu-sub">' + escapeHtml(frente.description) + '</p>' +
+              '<p class="cdu-meta-line">' + escapeHtml(countFrenteTotals(frente)) + '</p>' +
             '</a>'
           );
         }).join('');

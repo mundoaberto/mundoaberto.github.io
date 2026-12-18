@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-18.1227",
+  "version": "2026-12-18.1302",
   "resourceTypes": [
     { "id": "textos", "order": 1, "title": "Textos", "description": "Artigos, capítulos adaptados e leituras guiadas." },
     { "id": "audios", "order": 2, "title": "Áudios e Podcasts", "description": "Episódios explicativos, resumos falados e entrevistas." },
@@ -241,7 +241,25 @@
                     }
                   ]
                 },
-                { "cdu": "523.1", "title": "A Terra", "status": "soon" },
+                {
+                  "id": "a-terra",
+                  "cdu": "523.1",
+                  "title": "A Terra",
+                  "description": "Coordenadas terrestres (latitude e longitude), esfera celeste (declinação e ascensão reta) e rotação da Terra.",
+                  "status": "active",
+                  "resources": [
+                    {
+                      "type": "textos",
+                      "title": "OpenStax",
+                      "description": "Seção 4.1: A Terra e o Céu — tradução integral do livro Astronomy 2e com figuras e créditos originais.",
+                      "author": "OpenStax (Fraknoi, Morrison & Wolff — Astronomy 2e)",
+                      "license": "CC BY-NC-SA 4.0",
+                      "format": "Leitura HTML + Imagens",
+                      "audience": "Estudante",
+                      "url": "cdu5/astronomia/terra-e-ceu.html"
+                    }
+                  ]
+                },
                 { "cdu": "523.71", "title": "Unidades de Medida Astronômica", "status": "soon" },
                 { "cdu": "523.24", "title": "Sistema Terra-Lua", "status": "soon" },
                 { "cdu": "523.25", "title": "Sistema Sol-Terra-Lua", "status": "soon" },

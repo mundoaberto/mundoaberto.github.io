@@ -211,63 +211,95 @@
         return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       }
 
+      function slugify(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      function getTopicId(topic, idx) {
+        return topic.id || slugify(topic.title) || ('topico-' + (idx + 1));
+      }
+
       function collectDisciplineKeywords(disc) {
         const parts = [disc.title, disc.description];
         (disc.frentes || []).forEach((f) => {
           parts.push(f.title, f.description);
           (f.blocks || []).forEach((b) => {
             parts.push(b.title, b.description);
-            (b.topics || []).forEach((t) => parts.push(t.title, t.cdu, t.description));
+            (b.topics || []).forEach((t) => {
+              parts.push(t.title, t.cdu, t.description);
+              (t.resources || []).forEach((r) => parts.push(r.title, r.author, r.format, r.description, r.type));
+            });
           });
-          (f.topics || []).forEach((t) => parts.push(t.title, t.cdu, t.description));
+          (f.topics || []).forEach((t) => {
+            parts.push(t.title, t.cdu, t.description);
+            (t.resources || []).forEach((r) => parts.push(r.title, r.author, r.format, r.description, r.type));
+          });
         });
         return parts.filter(Boolean).join(' ');
       }
 
-      function buildSearchIndex(disciplines) {
+      function buildSearchIndex(disciplines, resourceTypesMap) {
         const items = [];
+
+        function indexTopic(topic, idx, disc, frente, block, baseHref) {
+          const tId = getTopicId(topic, idx);
+          const blockNumPrefix = block && block.number ? block.number + '. ' : '';
+          const topicHref = baseHref + '&t=' + encodeURIComponent(tId);
+          const topicPath = block
+            ? (disc.title + ' › ' + frente.title + ' › ' + blockNumPrefix + block.title)
+            : (disc.title + ' › ' + frente.title);
+          const resources = Array.isArray(topic.resources) ? topic.resources : [];
+          const isTopicActive = topic.status === 'active' || resources.length > 0;
+
+          items.push({
+            kind: 'Tópico',
+            title: topic.title,
+            path: topicPath,
+            status: isTopicActive ? 'active' : 'soon',
+            href: topicHref,
+            searchText: normalize([disc.title, frente.title, block ? block.title : '', topic.title, topic.cdu, topic.description].join(' '))
+          });
+
+          resources.forEach((res) => {
+            const typeInfo = resourceTypesMap[res.type] || { title: res.type || 'Material' };
+            items.push({
+              kind: typeInfo.title,
+              title: res.title,
+              path: topicPath + ' › ' + topic.title,
+              status: res.url ? 'active' : 'soon',
+              href: res.url || topicHref,
+              external: /^https?:\/\//i.test(res.url || ''),
+              searchText: normalize([disc.title, frente.title, block ? block.title : '', topic.title, topic.cdu, typeInfo.title, res.title, res.author, res.format, res.description].join(' '))
+            });
+          });
+        }
+
         disciplines.forEach((disc) => {
           (disc.frentes || []).forEach((frente) => {
+            const frenteHref = 'disciplina.html?d=' + encodeURIComponent(disc.id) + '&f=' + encodeURIComponent(frente.id);
             if (Array.isArray(frente.blocks) && frente.blocks.length > 0) {
               frente.blocks.forEach((block) => {
-                const blockHref = 'disciplina.html?d=' + encodeURIComponent(disc.id) + '&f=' + encodeURIComponent(frente.id) + '&b=' + encodeURIComponent(block.id);
+                const blockHref = frenteHref + '&b=' + encodeURIComponent(block.id);
                 const blockNumPrefix = block.number ? block.number + '. ' : '';
                 const blockCdus = Array.from(new Set((block.topics || []).map((t) => t.cdu).filter(Boolean)));
                 items.push({
                   kind: 'Bloco',
                   title: blockNumPrefix + block.title,
                   path: disc.title + ' › ' + frente.title,
-                  cdu: blockCdus.slice(0, 3).join(' · '),
                   status: block.status,
                   href: blockHref,
                   searchText: normalize([disc.title, frente.title, block.title, block.description, blockCdus.join(' ')].join(' '))
                 });
 
-                (block.topics || []).forEach((topic) => {
-                  items.push({
-                    kind: 'Tópico',
-                    title: topic.title,
-                    path: disc.title + ' › ' + frente.title + ' › ' + blockNumPrefix + block.title,
-                    cdu: topic.cdu || '',
-                    status: topic.status,
-                    href: (topic.status === 'active' && topic.url) ? topic.url : blockHref,
-                    searchText: normalize([disc.title, frente.title, block.title, topic.title, topic.cdu, topic.description].join(' '))
-                  });
-                });
+                (block.topics || []).forEach((topic, idx) => indexTopic(topic, idx, disc, frente, block, blockHref));
               });
             } else {
-              const frenteHref = 'disciplina.html?d=' + encodeURIComponent(disc.id) + '&f=' + encodeURIComponent(frente.id);
-              (frente.topics || []).forEach((topic) => {
-                items.push({
-                  kind: 'Tópico',
-                  title: topic.title,
-                  path: disc.title + ' › ' + frente.title,
-                  cdu: topic.cdu || '',
-                  status: topic.status,
-                  href: (topic.status === 'active' && topic.url) ? topic.url : frenteHref,
-                  searchText: normalize([disc.title, frente.title, topic.title, topic.cdu, topic.description].join(' '))
-                });
-              });
+              (frente.topics || []).forEach((topic, idx) => indexTopic(topic, idx, disc, frente, null, frenteHref));
             }
           });
         });
@@ -299,7 +331,9 @@
         }).join('');
 
         cduCards = Array.from(cduGrid.querySelectorAll('.cdu-card'));
-        searchIndex = buildSearchIndex(data.disciplines);
+        const resourceTypesMap = {};
+        (data.resourceTypes || []).forEach((rt) => { resourceTypesMap[rt.id] = rt; });
+        searchIndex = buildSearchIndex(data.disciplines, resourceTypesMap);
       } catch (e) {
         cduGrid.innerHTML = '<p>Erro ao carregar as disciplinas.</p>';
       }
@@ -347,8 +381,10 @@
               : '<span class="cdu-status cdu-status--soon">Em breve</span>';
             const kindBadge = '<span class="cdu-pill">' + escapeHtml(item.kind) + '</span>';
 
+            const externalAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+
             return (
-              '<a href="' + escapeHtml(item.href) + '" class="cdu-card ' + (isActive ? 'cdu-card--active' : 'cdu-card--soon') + '" style="text-decoration:none;">' +
+              '<a href="' + escapeHtml(item.href) + '"' + externalAttrs + ' class="cdu-card ' + (isActive ? 'cdu-card--active' : 'cdu-card--soon') + '" style="text-decoration:none;">' +
                 '<div class="cdu-head">' +
                   kindBadge +
                   statusBadge +

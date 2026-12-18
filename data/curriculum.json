@@ -1,4 +1,14 @@
 {
+  "resourceTypes": [
+    { "id": "textos", "order": 1, "title": "1. Textos", "shortTitle": "Textos", "description": "Artigos, capítulos adaptados e leituras guiadas." },
+    { "id": "audios", "order": 2, "title": "2. Áudios e Podcasts", "shortTitle": "Áudios e Podcasts", "description": "Episódios explicativos, resumos falados e entrevistas." },
+    { "id": "videoaulas", "order": 3, "title": "3. Videoaulas", "shortTitle": "Videoaulas", "description": "Aulas em vídeo, documentários e demonstrações." },
+    { "id": "slides", "order": 4, "title": "4. Slides", "shortTitle": "Slides", "description": "Apresentações de aula e materiais visuais." },
+    { "id": "modelos-3d", "order": 5, "title": "5. Modelos 3D", "shortTitle": "Modelos 3D", "description": "Arquivos STL/3MF para impressão 3D e modelos espaciais." },
+    { "id": "quizzes", "order": 6, "title": "6. Quizzes e Exercícios", "shortTitle": "Quizzes e Exercícios", "description": "Quizzes interativos, listas e questões comentadas." },
+    { "id": "sequencias", "order": 7, "title": "7. Sequências Didáticas", "shortTitle": "Sequências Didáticas", "description": "Planos de aula, roteiros experimentais e guias docentes." },
+    { "id": "simulacoes", "order": 8, "title": "8. Simulações", "shortTitle": "Simulações", "description": "Laboratórios virtuais e simuladores interativos." }
+  ],
   "disciplines": [
     {
       "id": "biologia",
@@ -213,10 +223,21 @@
                 {
                   "id": "cap1",
                   "cdu": "52",
-                  "title": "Capítulo 1: A Ciência e o Universo — Um Passeio Inicial",
-                  "description": "Escalas de distância em anos-luz, como a luz revela o passado e o Calendário Cósmico. Inclui resumo em 3 pontos e quiz!",
-                  "url": "cdu5/astronomia/cap1.html",
-                  "status": "active"
+                  "title": "A Ciência e o Universo — Um Passeio Inicial",
+                  "description": "Escalas de distância em anos-luz, como a luz revela o passado, o Calendário Cósmico e revisão.",
+                  "status": "active",
+                  "resources": [
+                    {
+                      "type": "textos",
+                      "title": "OpenStax: A Ciência e o Universo",
+                      "description": "Capítulo 1 adaptado do livro Astronomy 2e para o Ensino Médio, com resumo em 3 pontos e quiz interativo.",
+                      "author": "OpenStax (Astronomy 2e)",
+                      "license": "CC BY 4.0",
+                      "format": "Leitura HTML + Quiz",
+                      "audience": "Estudante",
+                      "url": "cdu5/astronomia/cap1.html"
+                    }
+                  ]
                 },
                 { "cdu": "523.1", "title": "A Terra", "status": "soon" },
                 { "cdu": "523.71", "title": "Unidades de Medida Astronômica", "status": "soon" },

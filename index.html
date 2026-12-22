@@ -319,8 +319,21 @@
           defaultAboutHtml = modalBody.innerHTML;
         }
 
+        function isDisciplineActive(disc) {
+          if (disc.status === 'active' || disc.status === 'available') return true;
+          return (disc.frentes || []).some((frente) =>
+            frente.status === 'active' ||
+            frente.status === 'available' ||
+            (frente.topics || []).some((topic) =>
+              topic.status === 'active' ||
+              topic.status === 'available' ||
+              (Array.isArray(topic.resources) && topic.resources.length > 0)
+            )
+          );
+        }
+
         cduGrid.innerHTML = data.disciplines.map((disc) => {
-          const isActive = disc.status === 'active';
+          const isActive = isDisciplineActive(disc);
           const keywords = collectDisciplineKeywords(disc);
           const badge = isActive
             ? '<span class="cdu-status cdu-status--active">Ativa</span>'
